@@ -1,0 +1,16 @@
+{
+  "in_domain_questions": [
+    "How do I inspect a conveyor belt?",
+    "What should I do if the conveyor belt starts vibrating or grinding?",
+    "What safety steps must I follow before repairing any equipment?",
+    "How frequently should conveyor bearings be lubricated and with what grease?",
+    "Why is Induction Motor M2 overheating or producing a burning smell?",
+    "What could cause temperature sensor T5 to stop displaying readings?",
+    "How should hydraulic oil seepage on HP-4 be handled?",
+    "What checks are performed during the quarterly preventive maintenance?"
+  ],
+  "out_of_domain_questions": [
+    "Who invented the telephone?",
+    "What is the recommended procedure for calibrating a laser CNC interferometer not listed in our plant?"
+  ]
+}

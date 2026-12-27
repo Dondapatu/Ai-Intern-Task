@@ -1,0 +1,529 @@
+{
+  "index_summary": {
+    "indexed": true,
+    "collection_name": "maintenance_documents",
+    "chunk_count": 22,
+    "sources": [
+      "machine_safety.txt",
+      "maintenance_manual.txt",
+      "preventive_schedule.txt",
+      "troubleshooting.txt"
+    ]
+  },
+  "results": {
+    "in_domain_questions": [
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.083574+00:00",
+        "query": "How do I inspect a conveyor belt?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.6612,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "maintenance_manual.txt::chunk_002",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.6612,
+            "cosine_distance": 0.3388,
+            "above_threshold": true,
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "maintenance_manual.txt::chunk_003",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.5959,
+            "cosine_distance": 0.4041,
+            "above_threshold": true,
+            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "troubleshooting.txt::chunk_002",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.5675,
+            "cosine_distance": 0.4325,
+            "above_threshold": true,
+            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.134994+00:00",
+        "query": "What should I do if the conveyor belt starts vibrating or grinding?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.8395,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "troubleshooting.txt::chunk_002",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.8395,
+            "cosine_distance": 0.1605,
+            "above_threshold": true,
+            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "maintenance_manual.txt::chunk_002",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.6027,
+            "cosine_distance": 0.3973,
+            "above_threshold": true,
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "maintenance_manual.txt::chunk_003",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.4626,
+            "cosine_distance": 0.5374,
+            "above_threshold": true,
+            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.192941+00:00",
+        "query": "What safety steps must I follow before repairing any equipment?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.5565,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "maintenance_manual.txt::chunk_003",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.5565,
+            "cosine_distance": 0.4435,
+            "above_threshold": true,
+            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "machine_safety.txt::chunk_005",
+            "source": "machine_safety.txt",
+            "doc_type": "Safety Instructions",
+            "similarity_score": 0.443,
+            "cosine_distance": 0.557,
+            "above_threshold": true,
+            "text": "Section 3 \u2014 Emergency Escalation\n- Burning smell, smoke, or arcing: hit the nearest E-stop button immediately and alert the Electrical Maintenance Lead (Ext. 402).\n- Fluid leaks under high pressure: never inspect with bare hands; place a barrier and notify the Safety Officer (Ext. 911).\n- Never bypass safety interlocks, emergency stop circuits, or light curtains during testing."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "machine_safety.txt::chunk_002",
+            "source": "machine_safety.txt",
+            "doc_type": "Safety Instructions",
+            "similarity_score": 0.4391,
+            "cosine_distance": 0.5609,
+            "above_threshold": true,
+            "text": "Section 1 \u2014 Mandatory Steps Before Any Repair\n1. Notify the shift supervisor and affected line operators before shutting down equipment.\n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.\n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).\n4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C)."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.249314+00:00",
+        "query": "How frequently should conveyor bearings be lubricated and with what grease?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.5316,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "preventive_schedule.txt::chunk_004",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.5316,
+            "cosine_distance": 0.4684,
+            "above_threshold": true,
+            "text": "Monthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "maintenance_manual.txt::chunk_002",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.5252,
+            "cosine_distance": 0.4748,
+            "above_threshold": true,
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "troubleshooting.txt::chunk_003",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.4406,
+            "cosine_distance": 0.5594,
+            "above_threshold": true,
+            "text": "3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.304595+00:00",
+        "query": "Why is Induction Motor M2 overheating or producing a burning smell?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.6874,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "troubleshooting.txt::chunk_004",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.6874,
+            "cosine_distance": 0.3126,
+            "above_threshold": true,
+            "text": "Issue 2 \u2014 Motor Is Overheating or Producing a Burning Smell\nPossible Causes:\n- Blocked cooling vents or failed cooling fan.\n- Mechanical overload causing excessive current draw.\n- Bearing failure or winding insulation degradation.\nRecommended Actions:\n1. Stop the motor immediately and isolate power via LOTO.\n2. Clear dust and debris from cooling fins after the casing cools below 45 C.\n3. Check current draw across all three phases and test winding insulation resistance."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "maintenance_manual.txt::chunk_004",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.4551,
+            "cosine_distance": 0.5449,
+            "above_threshold": true,
+            "text": "Section 2 \u2014 Induction Motor Maintenance (EQ-102)\n1. Keep motor cooling fins and fan covers clean and unobstructed to prevent overheating.\n2. Monitor bearing housing surface temperature; normal operating temperature must remain below 75 C.\n3. Measure phase-to-phase current balance using a clamp meter during peak load; variance above 5% indicates an electrical imbalance."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "preventive_schedule.txt::chunk_005",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.3868,
+            "cosine_distance": 0.6132,
+            "above_threshold": true,
+            "text": "Quarterly Checks (Every 90 Days):\n- Perform 500V megohmmeter insulation resistance testing on Induction Motor M2 (EQ-102) and CNC Spindle Drive S1 (EQ-105).\n- Conduct thermographic imaging on electrical distribution panels to identify hot lugs."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.360554+00:00",
+        "query": "What could cause temperature sensor T5 to stop displaying readings?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.6193,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "troubleshooting.txt::chunk_006",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.6193,
+            "cosine_distance": 0.3807,
+            "above_threshold": true,
+            "text": "Issue 3 \u2014 Temperature Sensor Not Displaying Readings (EQ-103)\nPossible Causes:\n- Loose terminal wiring or corroded connector at the PLC input card.\n- Broken RTD/thermocouple probe lead.\n- Loss of 24V DC loop power supply.\nRecommended Actions:\n1. Confirm 24V DC supply voltage at the sensor transmitter.\n2. Inspect wiring continuity from the boiler room junction box to the PLC panel.\n3. Test sensor resistance against the calibration chart; replace the probe if open-circuited."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "preventive_schedule.txt::chunk_002",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.4013,
+            "cosine_distance": 0.5987,
+            "above_threshold": true,
+            "text": "Daily Checks (Every Shift Start):\n- Test all Emergency Stop buttons and confirm green status lamps illuminate.\n- Verify Induction Motor M2 (EQ-102) surface temperature remains below 75 C.\n- Confirm Temperature Sensor T5 (EQ-103) and Pressure Sensor P9 (EQ-106) display live values matching analog gauges within 2%.\n- Walk Line 1 packaging conveyor (EQ-101) to listen for unusual grinding noise or visible vibration."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "troubleshooting.txt::chunk_007",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.2732,
+            "cosine_distance": 0.7268,
+            "above_threshold": false,
+            "text": "Issue 4 \u2014 Hydraulic Oil Seepage (EQ-104)\nPossible Causes:\n- Worn secondary piston seal or loosened compression fitting.\nRecommended Actions:\n1. Depressurize the hydraulic system before loosening any fitting.\n2. Wipe the seal housing clean, torque fittings to specification, and replace worn O-rings."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.414040+00:00",
+        "query": "How should hydraulic oil seepage on HP-4 be handled?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.5868,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "troubleshooting.txt::chunk_007",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.5868,
+            "cosine_distance": 0.4132,
+            "above_threshold": true,
+            "text": "Issue 4 \u2014 Hydraulic Oil Seepage (EQ-104)\nPossible Causes:\n- Worn secondary piston seal or loosened compression fitting.\nRecommended Actions:\n1. Depressurize the hydraulic system before loosening any fitting.\n2. Wipe the seal housing clean, torque fittings to specification, and replace worn O-rings."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "preventive_schedule.txt::chunk_003",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.4809,
+            "cosine_distance": 0.5191,
+            "above_threshold": true,
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "machine_safety.txt::chunk_002",
+            "source": "machine_safety.txt",
+            "doc_type": "Safety Instructions",
+            "similarity_score": 0.435,
+            "cosine_distance": 0.565,
+            "above_threshold": true,
+            "text": "Section 1 \u2014 Mandatory Steps Before Any Repair\n1. Notify the shift supervisor and affected line operators before shutting down equipment.\n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.\n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).\n4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C)."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.479090+00:00",
+        "query": "What checks are performed during the quarterly preventive maintenance?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.5233,
+        "has_relevant_context": true,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "preventive_schedule.txt::chunk_003",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.5233,
+            "cosine_distance": 0.4767,
+            "above_threshold": true,
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "preventive_schedule.txt::chunk_004",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.4703,
+            "cosine_distance": 0.5297,
+            "above_threshold": true,
+            "text": "Monthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "preventive_schedule.txt::chunk_001",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.4531,
+            "cosine_distance": 0.5469,
+            "above_threshold": true,
+            "text": "Document Title: Preventive Maintenance Schedule\nDocument Type: Preventive Schedule\nApplies To: OpsFlo Demo Plant Lines 1\u20133"
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": false,
+          "provider": "retrieval-only",
+          "model": null,
+          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+        }
+      }
+    ],
+    "out_of_domain_questions": [
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.532745+00:00",
+        "query": "Who invented the telephone?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.1101,
+        "has_relevant_context": false,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "machine_safety.txt::chunk_001",
+            "source": "machine_safety.txt",
+            "doc_type": "Safety Instructions",
+            "similarity_score": 0.1101,
+            "cosine_distance": 0.8899,
+            "above_threshold": false,
+            "text": "Document Title: Plant Safety & Lockout/Tagout (LOTO) Procedures\nDocument Type: Safety Instructions\nScope: All Industrial Floor Units (EQ-101 to EQ-106)"
+          },
+          {
+            "rank": 2,
+            "chunk_id": "machine_safety.txt::chunk_004",
+            "source": "machine_safety.txt",
+            "doc_type": "Safety Instructions",
+            "similarity_score": 0.0896,
+            "cosine_distance": 0.9104,
+            "above_threshold": false,
+            "text": "Section 2 \u2014 Personal Protective Equipment (PPE)\n- Mechanical work: safety glasses, steel-toe boots, cut-resistant gloves, and hearing protection in zones above 85 dB.\n- Electrical panel inspection: arc-rated insulated gloves, non-conductive footwear, and face shield.\n- Hydraulic press maintenance: oil-resistant gloves and splash goggles."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "maintenance_manual.txt::chunk_003",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.0875,
+            "cosine_distance": 0.9125,
+            "above_threshold": false,
+            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": true,
+          "provider": "threshold-guard",
+          "model": "min-similarity-filter",
+          "answer": "Sufficient information is not available in the maintenance knowledge base to answer this question."
+        }
+      },
+      {
+        "ok": true,
+        "timestamp": "2026-12-27T04:53:28.597329+00:00",
+        "query": "What is the recommended procedure for calibrating a laser CNC interferometer not listed in our plant?",
+        "top_k": 3,
+        "min_similarity": 0.35,
+        "best_similarity": 0.2972,
+        "has_relevant_context": false,
+        "embedding_provider": "local",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "retrieved_chunks": [
+          {
+            "rank": 1,
+            "chunk_id": "preventive_schedule.txt::chunk_004",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.2972,
+            "cosine_distance": 0.7028,
+            "above_threshold": false,
+            "text": "Monthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "troubleshooting.txt::chunk_003",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.2765,
+            "cosine_distance": 0.7235,
+            "above_threshold": false,
+            "text": "3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "preventive_schedule.txt::chunk_002",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.272,
+            "cosine_distance": 0.728,
+            "above_threshold": false,
+            "text": "Daily Checks (Every Shift Start):\n- Test all Emergency Stop buttons and confirm green status lamps illuminate.\n- Verify Induction Motor M2 (EQ-102) surface temperature remains below 75 C.\n- Confirm Temperature Sensor T5 (EQ-103) and Pressure Sensor P9 (EQ-106) display live values matching analog gauges within 2%.\n- Walk Line 1 packaging conveyor (EQ-101) to listen for unusual grinding noise or visible vibration."
+          }
+        ],
+        "generation": {
+          "ok": true,
+          "grounded": true,
+          "refused": true,
+          "provider": "threshold-guard",
+          "model": "min-similarity-filter",
+          "answer": "Sufficient information is not available in the maintenance knowledge base to answer this question."
+        }
+      }
+    ]
+  }
+}
