@@ -36,6 +36,10 @@ Rules:
 3. If the answer is not fully supported by the provided context, respond exactly with:
    "Sufficient information is not available in the maintenance knowledge base to answer this question."
 4. Keep the answer concise, structured, and practical for maintenance technicians.
+5. Every step, cause, condition, and value must be stated in the context and traceable to
+   a cited file. Before answering, delete any item you cannot cite. Do not end a procedure
+   with a check, test, or record-keeping step unless the context lists that step, and do
+   not add explanations or closing summaries, even if they are common good practice.
 """
 
 

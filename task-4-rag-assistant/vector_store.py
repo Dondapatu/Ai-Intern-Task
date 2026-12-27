@@ -12,7 +12,7 @@ from typing import Any
 
 import chromadb
 
-from chunking import DocumentChunk, chunk_documents
+from chunking import DEFAULT_CHUNK_OVERLAP, DEFAULT_CHUNK_SIZE, DocumentChunk, chunk_documents
 from document_loader import DOCUMENTS_DIR, load_documents
 from embeddings import LocalEmbedder, get_embedder
 
@@ -42,8 +42,8 @@ def get_collection(
 def ingest_documents(
     documents_dir: Path = DOCUMENTS_DIR,
     persist_dir: Path = VECTOR_DB_DIR,
-    chunk_size: int = 500,
-    chunk_overlap: int = 50,
+    chunk_size: int = DEFAULT_CHUNK_SIZE,
+    chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
     embedder: LocalEmbedder | None = None,
     reset: bool = True,
 ) -> dict[str, Any]:

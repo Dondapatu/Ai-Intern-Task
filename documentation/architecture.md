@@ -33,7 +33,7 @@ flowchart LR
 flowchart TB
     subgraph S1["Stage 1 — Document Ingestion"]
         D["documents/*.txt"] --> L["document_loader.py (Metadata)"]
-        L --> C["chunking.py (500 chars / 50 overlap)"]
+        L --> C["chunking.py (700 chars / 50 overlap)"]
         C --> E1["embeddings.py (all-MiniLM-L6-v2)"]
         E1 --> VDB[("ChromaDB Persistent Store (cosine)")]
     end

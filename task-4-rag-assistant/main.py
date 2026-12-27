@@ -23,6 +23,7 @@ LOG_FILE = TASK_DIR / "logs" / "retrieval_logs.json"
 if str(TASK_DIR) not in sys.path:
     sys.path.insert(0, str(TASK_DIR))
 
+from chunking import DEFAULT_CHUNK_OVERLAP, DEFAULT_CHUNK_SIZE  # noqa: E402
 from llm_handler import generate_grounded_answer, get_llm_status  # noqa: E402
 from retriever import DEFAULT_MIN_SIMILARITY, DEFAULT_TOP_K, retrieve_relevant_chunks  # noqa: E402
 from vector_store import get_store_stats, ingest_documents  # noqa: E402
@@ -113,8 +114,8 @@ def _display_result(result: dict[str, Any]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="OpsFlo Task 4 — Maintenance RAG Assistant")
     parser.add_argument("--ingest", action="store_true", help="Chunk, embed, and store documents into ChromaDB")
-    parser.add_argument("--chunk-size", type=int, default=500, help="Chunk size in characters")
-    parser.add_argument("--chunk-overlap", type=int, default=50, help="Chunk overlap in characters")
+    parser.add_argument("--chunk-size", type=int, default=DEFAULT_CHUNK_SIZE, help="Chunk size in characters")
+    parser.add_argument("--chunk-overlap", type=int, default=DEFAULT_CHUNK_OVERLAP, help="Chunk overlap in characters")
     parser.add_argument("--ask", metavar="QUESTION", help="Ask a question using RAG")
     parser.add_argument("--retrieve-only", metavar="QUESTION", help="Inspect retrieved chunks without LLM call")
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="Number of chunks to retrieve")

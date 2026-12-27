@@ -20,6 +20,7 @@ TASK_DIR = Path(__file__).resolve().parent
 if str(TASK_DIR) not in sys.path:
     sys.path.insert(0, str(TASK_DIR))
 
+from chunking import DEFAULT_CHUNK_OVERLAP, DEFAULT_CHUNK_SIZE  # noqa: E402
 from embeddings import get_embedding_info  # noqa: E402
 from llm_handler import get_llm_status  # noqa: E402
 from main import LOG_FILE, answer_question  # noqa: E402
@@ -30,8 +31,8 @@ app.mount("/static", StaticFiles(directory=str(TASK_DIR / "static")), name="stat
 
 
 class IngestRequest(BaseModel):
-    chunk_size: int = Field(500, ge=150, le=2000)
-    chunk_overlap: int = Field(50, ge=0, le=500)
+    chunk_size: int = Field(DEFAULT_CHUNK_SIZE, ge=150, le=2000)
+    chunk_overlap: int = Field(DEFAULT_CHUNK_OVERLAP, ge=0, le=500)
 
 
 class AskRequest(BaseModel):

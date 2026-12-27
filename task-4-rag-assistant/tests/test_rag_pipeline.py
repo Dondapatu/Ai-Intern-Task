@@ -35,6 +35,16 @@ def test_chunk_documents_preserves_metadata_and_bounds() -> None:
         assert len(chunk.text) <= 550
 
 
+def test_default_chunking_keeps_key_sections_whole() -> None:
+    """The five pre-repair steps and the quarterly checks must not be split."""
+    texts = [c.text for c in chunk_documents(load_documents())]
+    assert any("1. Notify the shift supervisor" in t and "5. Verify zero-energy state" in t for t in texts)
+    assert any(
+        "Quarterly Checks" in t and "500V megohmmeter" in t and "thermographic imaging" in t
+        for t in texts
+    )
+
+
 def test_refusal_when_no_relevant_context() -> None:
     result = generate_grounded_answer(
         query="Who invented the telephone?",

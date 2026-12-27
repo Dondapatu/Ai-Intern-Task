@@ -1,8 +1,9 @@
 """Document chunking module using LangChain RecursiveCharacterTextSplitter.
 
 Default parameters:
-- chunk_size=500 characters: large enough to keep a troubleshooting item or
-  inspection step intact, small enough for precise Top-K retrieval.
+- chunk_size=700 characters: large enough to keep a whole numbered section
+  (e.g. all five pre-repair safety steps) in one chunk, small enough for
+  precise Top-K retrieval.
 - chunk_overlap=50 characters: preserves context across chunk boundaries so
   sentences or numbered steps aren't severed cleanly from their topic.
 """
@@ -16,7 +17,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from document_loader import LoadedDocument
 
-DEFAULT_CHUNK_SIZE = 500
+DEFAULT_CHUNK_SIZE = 700
 DEFAULT_CHUNK_OVERLAP = 50
 
 
