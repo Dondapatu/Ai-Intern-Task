@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpsFlo Task 4 — Maintenance RAG Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <div class="eyebrow">OpsFlo AI Developer Assessment · Task 4</div>
+        <h1>Maintenance RAG Assistant</h1>
+      </div>
+      <div class="badges">
+        <span id="index-badge" class="badge badge-neutral">Checking ChromaDB...</span>
+        <span id="llm-badge" class="badge badge-neutral">Checking LLM...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Visual RAG Pipeline -->
+    <section class="card flow-card">
+      <div class="flow-title">Two-Stage RAG Pipeline</div>
+      <div class="flow-steps">
+        <div class="flow-step"><span class="step-num">1</span><div><strong>Load Docs</strong><small>4 maintenance .txt files</small></div></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="step-num">2</span><div><strong>Chunk</strong><small>Recursive splitter (500/50)</small></div></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="step-num">3</span><div><strong>Embed &amp; Store</strong><small>Vectors in ChromaDB</small></div></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="step-num">4</span><div><strong>Retrieve &amp; Ground</strong><small>Top-K + strict LLM prompt</small></div></div>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- Left: Ask & Results -->
+      <section class="card">
+        <h2>Ask the Maintenance Knowledge Base</h2>
+        <p class="helper" id="llm-helper">Loading status...</p>
+
+        <div class="presets">
+          <button class="preset-btn" data-q="What should I do if the conveyor belt starts vibrating?">Conveyor vibrating</button>
+          <button class="preset-btn" data-q="What safety steps are required before repairing a machine?">LOTO safety steps</button>
+          <button class="preset-btn" data-q="How often should conveyor bearings be lubricated?">Lubrication interval</button>
+          <button class="preset-btn" data-q="Why is temperature sensor T5 not displaying readings?">Sensor T5 fault</button>
+          <button class="preset-btn preset-danger" data-q="Who invented the telephone?">Unsupported question</button>
+        </div>
+
+        <form id="ask-form">
+          <label for="rag-query">Question</label>
+          <textarea id="rag-query" rows="3" placeholder="Ask about conveyor belts, motors, safety procedures, sensors, or maintenance schedules..." required></textarea>
+
+          <div class="form-row">
+            <div>
+              <label for="top-k">Top-K Chunks</label>
+              <input id="top-k" type="number" min="1" max="10" value="3" />
+            </div>
+            <div>
+              <label for="min-sim">Min Similarity Threshold</label>
+              <input id="min-sim" type="number" min="0" max="1" step="0.05" value="0.35" />
+            </div>
+            <label class="checkbox-label">
+              <input id="retrieve-only" type="checkbox" />
+              Retrieve chunks only (skip LLM)
+            </label>
+          </div>
+
+          <button type="submit" id="ask-btn" class="btn-primary">Search &amp; Answer</button>
+        </form>
+
+        <div id="rag-output" class="output-box hidden"></div>
+      </section>
+
+      <!-- Right: Ingestion & Knowledge Base -->
+      <aside class="card">
+        <h2>Knowledge Base &amp; Ingestion</h2>
+        <p class="helper">Re-chunk and embed all documents in <code>documents/</code> into persistent ChromaDB.</p>
+
+        <form id="ingest-form">
+          <label for="chunk-size">Chunk Size (chars)</label>
+          <input id="chunk-size" type="number" min="150" max="2000" value="500" />
+
+          <label for="chunk-overlap">Chunk Overlap (chars)</label>
+          <input id="chunk-overlap" type="number" min="0" max="500" value="50" />
+
+          <button type="submit" id="ingest-btn" class="btn-secondary-full">Ingest / Re-Index Documents</button>
+        </form>
+
+        <div id="ingest-status" class="helper" style="margin-top:0.75rem;"></div>
+
+        <div class="sources-box">
+          <h3>Indexed Documents</h3>
+          <ul id="sources-list" class="sources-list">
+            <li>Not checked yet</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Logs -->
+    <section class="card">
+      <div class="panel-header">
+        <h2>Retrieval Audit Logs</h2>
+        <button id="refresh-logs-btn" class="btn-secondary">Refresh Logs</button>
+      </div>
+      <div id="logs-list" class="logs-list">
+        <div class="empty-state">No queries logged yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    OpsFlo AI Developer Intern Assessment · Task 4 (Retrieval-Based AI Assistant / RAG)
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
