@@ -1,0 +1,26 @@
+Document Title: Preventive Maintenance Schedule
+Document Type: Preventive Schedule
+Applies To: OpsFlo Demo Plant Lines 1–3
+
+Daily Checks (Every Shift Start):
+- Test all Emergency Stop buttons and confirm green status lamps illuminate.
+- Verify Induction Motor M2 (EQ-102) surface temperature remains below 75 C.
+- Confirm Temperature Sensor T5 (EQ-103) and Pressure Sensor P9 (EQ-106) display live values matching analog gauges within 2%.
+- Walk Line 1 packaging conveyor (EQ-101) to listen for unusual grinding noise or visible vibration.
+
+Weekly Checks (Every Friday):
+- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.
+- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.
+- Check conveyor belt tracking and measure deflection under load.
+
+Monthly Checks (First Monday):
+- Verify tightening torque on conveyor mounting bolts and motor base plates.
+- Review open high-priority maintenance complaints and downtime cost logs.
+- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.
+
+Every 150 Operating Hours:
+- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease.
+
+Quarterly Checks (Every 90 Days):
+- Perform 500V megohmmeter insulation resistance testing on Induction Motor M2 (EQ-102) and CNC Spindle Drive S1 (EQ-105).
+- Conduct thermographic imaging on electrical distribution panels to identify hot lugs.

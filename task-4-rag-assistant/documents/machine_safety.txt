@@ -1,0 +1,20 @@
+Document Title: Plant Safety & Lockout/Tagout (LOTO) Procedures
+Document Type: Safety Instructions
+Scope: All Industrial Floor Units (EQ-101 to EQ-106)
+
+Section 1 — Mandatory Steps Before Any Repair
+1. Notify the shift supervisor and affected line operators before shutting down equipment.
+2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.
+3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).
+4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C).
+5. Verify zero-energy state by attempting a local start test before opening any guard or panel.
+
+Section 2 — Personal Protective Equipment (PPE)
+- Mechanical work: safety glasses, steel-toe boots, cut-resistant gloves, and hearing protection in zones above 85 dB.
+- Electrical panel inspection: arc-rated insulated gloves, non-conductive footwear, and face shield.
+- Hydraulic press maintenance: oil-resistant gloves and splash goggles.
+
+Section 3 — Emergency Escalation
+- Burning smell, smoke, or arcing: hit the nearest E-stop button immediately and alert the Electrical Maintenance Lead (Ext. 402).
+- Fluid leaks under high pressure: never inspect with bare hands; place a barrier and notify the Safety Officer (Ext. 911).
+- Never bypass safety interlocks, emergency stop circuits, or light curtains during testing.

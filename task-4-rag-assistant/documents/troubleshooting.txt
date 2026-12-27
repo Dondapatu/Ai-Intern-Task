@@ -1,0 +1,42 @@
+Document Title: Equipment Troubleshooting Guide
+Document Type: Troubleshooting Reference
+Scope: Conveyor Belts, Motors, Sensors, and Hydraulic Presses
+
+Issue 1 — Conveyor Belt Starts Vibrating or Grinding
+Possible Causes:
+- Incorrect belt tension (either overly tight or slipping).
+- Misaligned rollers or worn bearing races near roller 3.
+- Loose mounting bolts or trapped debris inside idler housings.
+Recommended Actions:
+1. Shut down and apply LOTO before inspecting the conveyor frame.
+2. Check belt tension and adjust to 10–15 mm deflection.
+3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.
+4. Torque loose base bolts and clear trapped debris from return idlers.
+
+Issue 2 — Motor Is Overheating or Producing a Burning Smell
+Possible Causes:
+- Blocked cooling vents or failed cooling fan.
+- Mechanical overload causing excessive current draw.
+- Bearing failure or winding insulation degradation.
+Recommended Actions:
+1. Stop the motor immediately and isolate power via LOTO.
+2. Clear dust and debris from cooling fins after the casing cools below 45 C.
+3. Check current draw across all three phases and test winding insulation resistance.
+4. Escalate immediately if winding resistance is below 10 MOhm or a burning odor persists.
+
+Issue 3 — Temperature Sensor Not Displaying Readings (EQ-103)
+Possible Causes:
+- Loose terminal wiring or corroded connector at the PLC input card.
+- Broken RTD/thermocouple probe lead.
+- Loss of 24V DC loop power supply.
+Recommended Actions:
+1. Confirm 24V DC supply voltage at the sensor transmitter.
+2. Inspect wiring continuity from the boiler room junction box to the PLC panel.
+3. Test sensor resistance against the calibration chart; replace the probe if open-circuited.
+
+Issue 4 — Hydraulic Oil Seepage (EQ-104)
+Possible Causes:
+- Worn secondary piston seal or loosened compression fitting.
+Recommended Actions:
+1. Depressurize the hydraulic system before loosening any fitting.
+2. Wipe the seal housing clean, torque fittings to specification, and replace worn O-rings.

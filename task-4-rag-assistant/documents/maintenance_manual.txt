@@ -1,0 +1,17 @@
+Document Title: Industrial Conveyor Belt & Induction Motor Maintenance Manual
+Document Type: Maintenance Manual
+Equipment Covered: Conveyor Belt A (EQ-101), Induction Motor M2 (EQ-102)
+
+Section 1 — Conveyor Belt Maintenance (EQ-101)
+1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.
+2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.
+3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease.
+4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.
+5. Clear dust, packaging scraps, and debris from return idlers and protective guards.
+
+Section 2 — Induction Motor Maintenance (EQ-102)
+1. Keep motor cooling fins and fan covers clean and unobstructed to prevent overheating.
+2. Monitor bearing housing surface temperature; normal operating temperature must remain below 75 C.
+3. Measure phase-to-phase current balance using a clamp meter during peak load; variance above 5% indicates an electrical imbalance.
+4. Tighten terminal box lugs and inspect insulation resistance quarterly with a 500V megohmmeter (minimum acceptable reading: 10 MOhm).
+5. Replace drive belts in matched sets if surface glazing or cracks exceed 2 mm depth.
