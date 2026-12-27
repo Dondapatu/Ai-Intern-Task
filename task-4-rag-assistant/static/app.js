@@ -1,21 +1,60 @@
-const indexBadge = document.getElementById("index-badge");
-const llmBadge = document.getElementById("llm-badge");
-const llmHelper = document.getElementById("llm-helper");
+const statusPill = document.getElementById("status-pill");
+const kbSummary = document.getElementById("kb-summary");
 const sourcesList = document.getElementById("sources-list");
 const ingestStatus = document.getElementById("ingest-status");
+const askForm = document.getElementById("ask-form");
+const ragQuery = document.getElementById("rag-query");
 const ragOutput = document.getElementById("rag-output");
-const logsList = document.getElementById("logs-list");
+const logsAccordion = document.getElementById("logs-accordion");
 
-function escapeHtml(text) {
-  return String(text)
+function esc(value) {
+  return String(value ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 }
 
-document.querySelectorAll(".preset-btn").forEach((btn) => {
+function renderMarkdown(md) {
+  const lines = esc(md).split("\n");
+  let html = "";
+  let listTag = null;
+
+  const fmt = (s) =>
+    s
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+  const closeList = () => {
+    if (listTag) {
+      html += `</${listTag}>`;
+      listTag = null;
+    }
+  };
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (/^\d+\.\s+/.test(line)) {
+      if (listTag !== "ol") { closeList(); html += "<ol>"; listTag = "ol"; }
+      html += `<li>${fmt(line.replace(/^\d+\.\s+/, ""))}</li>`;
+      continue;
+    }
+    if (/^[-*]\s+/.test(line)) {
+      if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
+      html += `<li>${fmt(line.replace(/^[-*]\s+/, ""))}</li>`;
+      continue;
+    }
+    closeList();
+    if (!line) continue;
+    html += `<p>${fmt(line)}</p>`;
+  }
+  closeList();
+  return html;
+}
+
+document.querySelectorAll(".chip[data-q]").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.getElementById("rag-query").value = btn.dataset.q;
+    ragQuery.value = btn.dataset.q;
+    ragQuery.focus();
   });
 });
 
@@ -23,71 +62,62 @@ async function loadStatus() {
   try {
     const res = await fetch("/api/status");
     const data = await res.json();
-    const idx = data.index;
+    const idx = data.index || {};
+    const llm = data.llm || {};
+
     if (idx.indexed) {
-      indexBadge.textContent = `ChromaDB: ${idx.chunk_count} chunks`;
-      indexBadge.className = "badge badge-ok";
-      sourcesList.innerHTML = idx.sources.map((s) => `<li><code>${escapeHtml(s)}</code></li>`).join("");
+      kbSummary.textContent = `(${idx.sources.length} docs · ${idx.chunk_count} chunks)`;
+      sourcesList.innerHTML = idx.sources.map((s) => `<span class="doc-tag">${esc(s)}</span>`).join("");
     } else {
-      indexBadge.textContent = "ChromaDB: not indexed";
-      indexBadge.className = "badge badge-warn";
-      sourcesList.innerHTML = "<li>Run ingestion to index documents.</li>";
+      kbSummary.textContent = "(not indexed yet)";
+      sourcesList.innerHTML = '<span class="muted">Click Re-Index Documents to populate ChromaDB.</span>';
     }
 
-    const llm = data.llm;
     if (llm.configured) {
-      llmBadge.textContent = `LLM: ${llm.provider} (${llm.model})`;
-      llmBadge.className = "badge badge-ok";
+      statusPill.textContent = `Groq · ${llm.model}`;
+      statusPill.className = "status-pill ok";
     } else {
-      llmBadge.textContent = "LLM not set (Retrieval ready)";
-      llmBadge.className = "badge badge-warn";
+      statusPill.textContent = "API key missing";
+      statusPill.className = "status-pill warn";
     }
-    llmHelper.textContent = `${llm.message} Embeddings: ${data.embeddings.provider} (${data.embeddings.model}).`;
   } catch {
-    indexBadge.textContent = "Status unavailable";
-    indexBadge.className = "badge badge-warn";
+    statusPill.textContent = "Offline";
+    statusPill.className = "status-pill warn";
   }
 }
 
 async function loadLogs() {
+  const list = document.getElementById("logs-list");
+  list.innerHTML = '<div class="loading">Loading retrieval logs...</div>';
   try {
-    const res = await fetch("/api/logs?limit=10");
+    const res = await fetch("/api/logs?limit=8");
     const data = await res.json();
     const logs = data.logs || [];
     if (!logs.length) {
-      logsList.innerHTML = '<div class="empty-state">No queries logged yet.</div>';
+      list.innerHTML = '<p class="muted">No queries logged yet.</p>';
       return;
     }
-    logsList.innerHTML = logs
+    list.innerHTML = logs
       .map((entry) => {
-        const pill = entry.generation?.refused
-          ? '<span class="status-pill status-warn">REFUSED (LOW SIMILARITY)</span>'
-          : '<span class="status-pill status-ok">ANSWERED / RETRIEVED</span>';
+        const refused = Boolean(entry.generation?.refused);
+        const topSource = entry.retrieved_chunks?.[0]?.source || "-";
         return `
-          <div class="log-entry">
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-              <strong>${escapeHtml(entry.query)}</strong>
-              <span>${pill} <small>best=${entry.best_similarity}</small></span>
-            </div>
-            <details>
-              <summary>Inspect retrieved chunks &amp; metadata</summary>
-              <pre class="json-view">${escapeHtml(JSON.stringify(entry, null, 2))}</pre>
-            </details>
-          </div>
-        `;
+          <div class="mini-row">
+            <span>${esc((entry.query || "").slice(0, 62))} <span class="muted">(${esc(topSource)} · ${entry.best_similarity})</span></span>
+            <span class="badge-sm ${refused ? "badge-warn" : "badge-ok"}">${refused ? "REFUSED" : "GROUNDED"}</span>
+          </div>`;
       })
       .join("");
   } catch {
-    logsList.innerHTML = '<div class="empty-state">Failed to load logs.</div>';
+    list.innerHTML = '<p class="muted">Unable to load logs.</p>';
   }
 }
 
-document.getElementById("ingest-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
+document.getElementById("ingest-btn").addEventListener("click", async () => {
   const btn = document.getElementById("ingest-btn");
   btn.disabled = true;
-  btn.textContent = "Embedding & indexing...";
-  ingestStatus.textContent = "Loading documents, splitting chunks, and storing embeddings in ChromaDB...";
+  btn.textContent = "Indexing...";
+  ingestStatus.textContent = "Chunking and embedding documents into ChromaDB...";
   try {
     const res = await fetch("/api/ingest", {
       method: "POST",
@@ -99,80 +129,84 @@ document.getElementById("ingest-form").addEventListener("submit", async (e) => {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Ingestion failed");
-    ingestStatus.innerHTML = `Indexed <strong>${data.chunks_indexed}</strong> chunks from <strong>${data.documents_loaded}</strong> documents.`;
+    ingestStatus.textContent = `Indexed ${data.chunks_indexed} chunks from ${data.documents_loaded} documents.`;
     loadStatus();
   } catch (err) {
-    ingestStatus.innerHTML = `<span style="color:#991b1b;">${escapeHtml(err.message)}</span>`;
+    ingestStatus.textContent = `Error: ${err.message}`;
   } finally {
     btn.disabled = false;
-    btn.textContent = "Ingest / Re-Index Documents";
+    btn.textContent = "Re-Index Documents";
   }
 });
 
-document.getElementById("ask-form").addEventListener("submit", async (e) => {
+askForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = document.getElementById("ask-btn");
   btn.disabled = true;
-  btn.textContent = "Retrieving & answering...";
+  btn.textContent = "Searching...";
   ragOutput.classList.remove("hidden");
-  ragOutput.innerHTML = "Searching ChromaDB for matching chunks...";
+  ragOutput.innerHTML = '<div class="loading">Retrieving matching chunks and generating grounded answer...</div>';
 
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        query: document.getElementById("rag-query").value.trim(),
+        query: ragQuery.value.trim(),
         top_k: Number(document.getElementById("top-k").value),
         min_similarity: Number(document.getElementById("min-sim").value),
         retrieve_only: document.getElementById("retrieve-only").checked,
       }),
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "Query failed");
+    if (!res.ok) {
+      ragOutput.innerHTML = `<div class="result-err">${esc(data.detail || "Query failed")}</div>`;
+      return;
+    }
 
     const gen = data.generation || {};
-    const statusClass = gen.refused ? "status-warn" : "status-ok";
-    const statusLabel = gen.refused
-      ? "INSUFFICIENT CONTEXT — REFUSED"
-      : `GROUNDED RESULT (${gen.provider})`;
-
-    const answerHtml = gen.answer
-      ? `<div class="answer-card">${escapeHtml(gen.answer)}</div>`
-      : `<div class="helper">Retrieve-only mode: skipped LLM generation.</div>`;
+    let answerHtml = "";
+    if (gen.refused) {
+      answerHtml = `<div class="result-warn">${esc(gen.answer || "Insufficient context — question refused.")}</div>`;
+    } else if (gen.answer) {
+      answerHtml = `<div class="answer">${renderMarkdown(gen.answer)}</div>`;
+    } else {
+      answerHtml = `<p class="muted">Retrieve-only mode: skipped Groq answer generation.</p>`;
+    }
 
     const chunksHtml = (data.retrieved_chunks || [])
       .map((c) => {
         const pct = Math.round(c.similarity_score * 100);
         return `
           <div class="chunk-card">
-            <div class="chunk-head">
-              <span>#${c.rank} · <code>${escapeHtml(c.source)}</code> (${escapeHtml(c.doc_type)})</span>
-              <span>similarity=${c.similarity_score} ${c.above_threshold ? "✓" : "(below threshold)"}</span>
+            <div class="chunk-top">
+              <span><strong>#${c.rank}</strong> <code>${esc(c.source)}</code></span>
+              <span class="badge-sm ${c.above_threshold ? "badge-ok" : "badge-warn"}">similarity ${c.similarity_score}</span>
             </div>
             <div class="score-bar"><div class="score-fill ${c.above_threshold ? "" : "low"}" style="width:${pct}%"></div></div>
-            <p class="chunk-text">${escapeHtml(c.text)}</p>
-          </div>
-        `;
+            <p class="chunk-text">${esc(c.text)}</p>
+          </div>`;
       })
       .join("");
 
     ragOutput.innerHTML = `
-      <span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
       ${answerHtml}
-      <strong>Retrieved Chunks (${data.retrieved_chunks.length}, best=${data.best_similarity})</strong>
-      ${chunksHtml}
+      <div class="chunks-section">
+        <div class="chunks-header">Sources Retrieved (${data.retrieved_chunks.length} · best ${data.best_similarity})</div>
+        ${chunksHtml}
+      </div>
     `;
-    loadLogs();
+    if (logsAccordion.open) loadLogs();
   } catch (err) {
-    ragOutput.innerHTML = `<span class="status-pill status-error">ERROR</span><div>${escapeHtml(err.message)}</div>`;
+    ragOutput.innerHTML = `<div class="result-err">${esc(err.message)}</div>`;
   } finally {
     btn.disabled = false;
-    btn.textContent = "Search & Answer";
+    btn.textContent = "Ask";
   }
 });
 
-document.getElementById("refresh-logs-btn").addEventListener("click", loadLogs);
+logsAccordion.addEventListener("toggle", () => {
+  if (logsAccordion.open) loadLogs();
+});
 
 loadStatus();
-loadLogs();
