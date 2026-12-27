@@ -498,5 +498,55 @@
       "model": "min-similarity-filter",
       "answer": "Sufficient information is not available in the maintenance knowledge base to answer this question."
     }
+  },
+  {
+    "timestamp": "2026-12-27T05:05:36.221954+00:00",
+    "query": "What should I do if the conveyor belt starts vibrating or grinding?",
+    "top_k": 3,
+    "min_similarity": 0.35,
+    "best_similarity": 0.8395,
+    "has_relevant_context": true,
+    "embedding_provider": "local",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieved_chunks": [
+      {
+        "rank": 1,
+        "chunk_id": "troubleshooting.txt::chunk_002",
+        "source": "troubleshooting.txt",
+        "doc_type": "Troubleshooting Reference",
+        "similarity_score": 0.8395,
+        "cosine_distance": 0.1605,
+        "above_threshold": true,
+        "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection."
+      },
+      {
+        "rank": 2,
+        "chunk_id": "maintenance_manual.txt::chunk_002",
+        "source": "maintenance_manual.txt",
+        "doc_type": "Maintenance Manual",
+        "similarity_score": 0.6027,
+        "cosine_distance": 0.3973,
+        "above_threshold": true,
+        "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+      },
+      {
+        "rank": 3,
+        "chunk_id": "maintenance_manual.txt::chunk_003",
+        "source": "maintenance_manual.txt",
+        "doc_type": "Maintenance Manual",
+        "similarity_score": 0.4626,
+        "cosine_distance": 0.5374,
+        "above_threshold": true,
+        "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+      }
+    ],
+    "generation": {
+      "ok": true,
+      "grounded": true,
+      "refused": false,
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "answer": "**Immediate actions**\n\n1. **Shut down the line and apply LOTO** before any inspection (troubleshooting.txt).  \n2. **Inspect belt tension** \u2013 measure the deflection under load; adjust to **10\u202f\u2013\u202f15\u202fmm** if it is too tight or too loose (troubleshooting.txt; maintenance_manual.txt).  \n3. **Check roller alignment** \u2013 especially around roller\u202f3; realign any mis\u2011positioned rollers (troubleshooting.txt).  \n4. **Examine bearings and roller races** for wear; replace or re\u2011grease as needed (troubleshooting.txt).  \n5. **Tighten all mounting bolts** and remove any trapped debris from idler housings or protective guards (troubleshooting.txt; maintenance_manual.txt).  \n\n**Follow\u2011up maintenance**\n\n- **Lubricate moving bearings and drive chains** with ISO\u202fVG\u202f220 grease every 150 operating hours (maintenance_manual.txt).  \n- **Clear dust, packaging scraps, and other debris** from return idlers and guards (maintenance_manual.txt).  \n\nThese steps should eliminate the vibration or grinding and restore normal belt operation."
+    }
   }
 ]

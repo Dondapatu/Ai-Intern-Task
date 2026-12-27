@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpsFlo Task 4 — Maintenance RAG Assistant</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
+
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
@@ -25,13 +27,21 @@
     <section class="card flow-card">
       <div class="flow-title">Two-Stage RAG Pipeline</div>
       <div class="flow-steps">
-        <div class="flow-step"><span class="step-num">1</span><div><strong>Load Docs</strong><small>4 maintenance .txt files</small></div></div>
+        <div class="flow-step"><span class="step-num">1</span>
+          <div><strong>Load Docs</strong><small>4 maintenance .txt files</small></div>
+        </div>
         <span class="flow-arrow">→</span>
-        <div class="flow-step"><span class="step-num">2</span><div><strong>Chunk</strong><small>Recursive splitter (500/50)</small></div></div>
+        <div class="flow-step"><span class="step-num">2</span>
+          <div><strong>Chunk</strong><small>Recursive splitter (500/50)</small></div>
+        </div>
         <span class="flow-arrow">→</span>
-        <div class="flow-step"><span class="step-num">3</span><div><strong>Embed &amp; Store</strong><small>Vectors in ChromaDB</small></div></div>
+        <div class="flow-step"><span class="step-num">3</span>
+          <div><strong>Embed &amp; Store</strong><small>Vectors in ChromaDB</small></div>
+        </div>
         <span class="flow-arrow">→</span>
-        <div class="flow-step"><span class="step-num">4</span><div><strong>Retrieve &amp; Ground</strong><small>Top-K + strict LLM prompt</small></div></div>
+        <div class="flow-step"><span class="step-num">4</span>
+          <div><strong>Retrieve &amp; Ground</strong><small>Top-K + strict LLM prompt</small></div>
+        </div>
       </div>
     </section>
 
@@ -42,16 +52,22 @@
         <p class="helper" id="llm-helper">Loading status...</p>
 
         <div class="presets">
-          <button class="preset-btn" data-q="What should I do if the conveyor belt starts vibrating?">Conveyor vibrating</button>
-          <button class="preset-btn" data-q="What safety steps are required before repairing a machine?">LOTO safety steps</button>
-          <button class="preset-btn" data-q="How often should conveyor bearings be lubricated?">Lubrication interval</button>
-          <button class="preset-btn" data-q="Why is temperature sensor T5 not displaying readings?">Sensor T5 fault</button>
+          <button class="preset-btn" data-q="What should I do if the conveyor belt starts vibrating?">Conveyor
+            vibrating</button>
+          <button class="preset-btn" data-q="What safety steps are required before repairing a machine?">LOTO safety
+            steps</button>
+          <button class="preset-btn" data-q="How often should conveyor bearings be lubricated?">Lubrication
+            interval</button>
+          <button class="preset-btn" data-q="Why is temperature sensor T5 not displaying readings?">Sensor T5
+            fault</button>
           <button class="preset-btn preset-danger" data-q="Who invented the telephone?">Unsupported question</button>
         </div>
 
         <form id="ask-form">
           <label for="rag-query">Question</label>
-          <textarea id="rag-query" rows="3" placeholder="Ask about conveyor belts, motors, safety procedures, sensors, or maintenance schedules..." required></textarea>
+          <textarea id="rag-query" rows="3"
+            placeholder="Ask about conveyor belts, motors, safety procedures, sensors, or maintenance schedules..."
+            required></textarea>
 
           <div class="form-row">
             <div>
@@ -118,4 +134,5 @@
 
   <script src="/static/app.js"></script>
 </body>
+
 </html>

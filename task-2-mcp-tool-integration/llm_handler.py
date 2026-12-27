@@ -1,13 +1,7 @@
-"""Provider-agnostic LLM handler supporting native tool calling over HTTP.
+"""Groq LLM handler supporting native tool calling over Groq's OpenAI-compatible API.
 
-All four supported providers expose an OpenAI-compatible /chat/completions API:
-- Google Gemini (https://generativelanguage.googleapis.com/v1beta/openai)
-- OpenAI        (https://api.openai.com/v1)
-- Groq          (https://api.groq.com/openai/v1)
-- Ollama local  (http://localhost:11434/v1)
-
-This avoids heavy SDK version conflicts while showing the exact wire protocol
-for LLM tool calling (messages + tools JSON schemas + tool_calls loop).
+Endpoint: https://api.groq.com/openai/v1/chat/completions
+Reads GROQ_API_KEY and GROQ_MODEL from task-local .env or root .env.
 """
 
 from __future__ import annotations
@@ -23,9 +17,11 @@ from dotenv import load_dotenv
 TASK_DIR = Path(__file__).resolve().parent
 ROOT_DIR = TASK_DIR.parent
 
-# Load task-local .env first, then root .env without overriding explicit env vars.
 load_dotenv(TASK_DIR / ".env", override=False)
 load_dotenv(ROOT_DIR / ".env", override=False)
+
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
 
 @dataclass(frozen=True)
@@ -37,49 +33,16 @@ class LLMConfig:
 
 
 def resolve_llm_config() -> LLMConfig | None:
-    """Resolve the active LLM provider from environment variables."""
-    requested = os.getenv("LLM_PROVIDER", "auto").strip().lower()
-
-    providers: dict[str, tuple[str, str, str]] = {
-        "gemini": (
-            "https://generativelanguage.googleapis.com/v1beta/openai",
-            os.getenv("GEMINI_API_KEY", "").strip(),
-            os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
-        ),
-        "openai": (
-            "https://api.openai.com/v1",
-            os.getenv("OPENAI_API_KEY", "").strip(),
-            os.getenv("OPENAI_MODEL", "gpt-4o-mini").strip(),
-        ),
-        "groq": (
-            "https://api.groq.com/openai/v1",
-            os.getenv("GROQ_API_KEY", "").strip(),
-            os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip(),
-        ),
-        "ollama": (
-            os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1").strip().rstrip("/"),
-            "ollama",  # Ollama does not validate API keys locally.
-            os.getenv("OLLAMA_MODEL", "llama3.1").strip(),
-        ),
-    }
-
-    if requested in providers:
-        base_url, api_key, model = providers[requested]
-        if requested != "ollama" and not api_key:
-            return None
-        return LLMConfig(provider=requested, base_url=base_url, api_key=api_key, model=model)
-
-    # Auto mode: pick the first cloud provider with a real API key.
-    for name in ("gemini", "openai", "groq"):
-        base_url, api_key, model = providers[name]
-        if api_key:
-            return LLMConfig(provider=name, base_url=base_url, api_key=api_key, model=model)
-
-    return None
+    """Resolve Groq configuration from environment variables."""
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key or api_key == "your_groq_api_key_here":
+        return None
+    model = os.getenv("GROQ_MODEL", DEFAULT_GROQ_MODEL).strip() or DEFAULT_GROQ_MODEL
+    return LLMConfig(provider="groq", base_url=GROQ_BASE_URL, api_key=api_key, model=model)
 
 
 def get_llm_status() -> dict[str, Any]:
-    """Return non-sensitive metadata describing the active LLM configuration."""
+    """Return non-sensitive metadata describing the Groq LLM configuration."""
     cfg = resolve_llm_config()
     if cfg is None:
         return {
@@ -87,8 +50,7 @@ def get_llm_status() -> dict[str, Any]:
             "provider": None,
             "model": None,
             "message": (
-                "No LLM API key detected. Copy .env.example to .env and set "
-                "GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or LLM_PROVIDER=ollama. "
+                "GROQ_API_KEY is not set. Copy .env.example to .env and add your Groq API key. "
                 "Direct MCP tool testing works without an API key."
             ),
         }
@@ -96,25 +58,23 @@ def get_llm_status() -> dict[str, Any]:
         "configured": True,
         "provider": cfg.provider,
         "model": cfg.model,
-        "message": f"Connected via {cfg.provider} ({cfg.model}).",
+        "message": f"Connected to Groq ({cfg.model}).",
     }
 
 
 def mcp_tools_to_openai_schema(mcp_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Convert MCP tool descriptors into OpenAI-compatible function tool schemas."""
-    formatted: list[dict[str, Any]] = []
-    for tool in mcp_tools:
-        formatted.append(
-            {
-                "type": "function",
-                "function": {
-                    "name": tool["name"],
-                    "description": tool.get("description") or "",
-                    "parameters": tool.get("inputSchema") or {"type": "object", "properties": {}},
-                },
-            }
-        )
-    return formatted
+    return [
+        {
+            "type": "function",
+            "function": {
+                "name": tool["name"],
+                "description": tool.get("description") or "",
+                "parameters": tool.get("inputSchema") or {"type": "object", "properties": {}},
+            },
+        }
+        for tool in mcp_tools
+    ]
 
 
 async def chat_completion_with_tools(
@@ -123,7 +83,7 @@ async def chat_completion_with_tools(
     config: LLMConfig | None = None,
     timeout: float = 45.0,
 ) -> dict[str, Any]:
-    """Send a chat completion request with MCP tool definitions."""
+    """Send a chat completion request with MCP tool schemas to Groq."""
     cfg = config or resolve_llm_config()
     if cfg is None:
         raise RuntimeError(get_llm_status()["message"])
@@ -146,12 +106,10 @@ async def chat_completion_with_tools(
         response = await client.post(endpoint, headers=headers, json=payload)
 
     if response.status_code >= 400:
-        raise RuntimeError(
-            f"LLM request failed ({cfg.provider} HTTP {response.status_code}): {response.text[:400]}"
-        )
+        raise RuntimeError(f"Groq request failed (HTTP {response.status_code}): {response.text[:400]}")
 
     data = response.json()
     choices = data.get("choices") or []
     if not choices:
-        raise RuntimeError(f"LLM returned empty choices payload: {data}")
+        raise RuntimeError(f"Groq returned empty choices payload: {data}")
     return choices[0]["message"]

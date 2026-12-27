@@ -9,7 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from embeddings import BaseEmbedder, get_embedder
+from embeddings import LocalEmbedder, get_embedder
 from vector_store import VECTOR_DB_DIR, get_collection
 
 DEFAULT_TOP_K = 3
@@ -21,7 +21,7 @@ def retrieve_relevant_chunks(
     top_k: int = DEFAULT_TOP_K,
     min_similarity: float = DEFAULT_MIN_SIMILARITY,
     persist_dir: Path = VECTOR_DB_DIR,
-    embedder: BaseEmbedder | None = None,
+    embedder: LocalEmbedder | None = None,
 ) -> dict[str, Any]:
     """Embed a user query and fetch the Top-K most similar document chunks."""
     if not query or not query.strip():

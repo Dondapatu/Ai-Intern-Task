@@ -9,7 +9,7 @@ flowchart LR
     U[User CLI / HTML+CSS UI] --> API[FastAPI app.py or CLI client.py]
     API --> CLIENT[MCP ClientSession]
     CLIENT <-->|stdio JSON-RPC| SERVER[MCPServer server.py]
-    CLIENT <-->|Schemas + tool_calls| LLM[LLM Provider: Gemini / OpenAI / Groq / Ollama]
+    CLIENT <-->|Schemas + tool_calls| LLM[Groq LLM: openai/gpt-oss-120b]
     SERVER --> SQL[sql_tool.py — Read-only SQLite]
     SERVER --> FILE[file_tool.py — Sandboxed sample_files/]
     SERVER --> CALC[calculator_tool.py — AST Math + Downtime]

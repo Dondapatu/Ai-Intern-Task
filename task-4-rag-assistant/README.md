@@ -11,7 +11,7 @@ Four distinct maintenance documents cover separate operational topics so retriev
 
 ## Pipeline Configuration & Choices
 - **Chunking (`chunking.py`):** `RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)` preserves paragraph/step boundaries while keeping chunks focused enough for precise Top-K retrieval.
-- **Embeddings (`embeddings.py`):** Defaults to local `sentence-transformers/all-MiniLM-L6-v2` (no API key required, private, consistent across ingestion and querying). Switch to OpenAI or Gemini via `EMBEDDING_PROVIDER` in `.env`.
+- **Embeddings (`embeddings.py`):** Uses local `sentence-transformers/all-MiniLM-L6-v2` (no API key required, private, consistent across ingestion and querying).
 - **Vector Database (`vector_store.py`):** Persistent **ChromaDB** collection (`maintenance_documents`) using cosine distance (`hnsw:space: cosine`), giving interpretable similarity scores (`1 - distance`).
 - **Grounding & Refusal (`retriever.py` + `llm_handler.py`):**
   1. Queries below `min_similarity` (default `0.35`, tuned from sample evaluation where in-domain scores were `0.52–0.84` and out-of-domain scores were `0.11–0.30`) are refused immediately with *"Sufficient information is not available in the maintenance knowledge base to answer this question."*
@@ -25,7 +25,7 @@ cd task-4-rag-assistant
 pip install -r requirements.txt
 ```
 
-Optionally copy `.env.example` to `.env` and add `GEMINI_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, or `LLM_PROVIDER=ollama` to enable LLM answer synthesis. Ingestion and semantic retrieval work locally without an API key.
+Optionally copy `.env.example` to `.env` and add `GROQ_API_KEY` to enable LLM answer synthesis. Ingestion and semantic retrieval work locally without an API key.
 
 ## Run via CLI
 

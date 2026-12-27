@@ -14,7 +14,7 @@ import chromadb
 
 from chunking import DocumentChunk, chunk_documents
 from document_loader import DOCUMENTS_DIR, load_documents
-from embeddings import BaseEmbedder, get_embedder
+from embeddings import LocalEmbedder, get_embedder
 
 VECTOR_DB_DIR = Path(__file__).resolve().parent / "vector_db"
 COLLECTION_NAME = "maintenance_documents"
@@ -44,7 +44,7 @@ def ingest_documents(
     persist_dir: Path = VECTOR_DB_DIR,
     chunk_size: int = 500,
     chunk_overlap: int = 50,
-    embedder: BaseEmbedder | None = None,
+    embedder: LocalEmbedder | None = None,
     reset: bool = True,
 ) -> dict[str, Any]:
     """Load, chunk, embed, and store all maintenance documents in ChromaDB."""

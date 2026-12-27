@@ -31,7 +31,7 @@ pip install -r requirements.txt
 python database/init_db.py
 ```
 
-Copy `.env.example` to `.env` (or use the root `.env`) and set **one** LLM key (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, or `LLM_PROVIDER=ollama`) for natural-language agent mode. Direct MCP tool testing works even without an API key.
+Copy `.env.example` to `.env` (or use the root `.env`) and set `GROQ_API_KEY` for natural-language agent mode. Direct MCP tool testing works even without an API key.
 
 ## Run via CLI
 

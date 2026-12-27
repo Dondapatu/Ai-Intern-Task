@@ -18,9 +18,9 @@ Both tasks include:
 - **SQLite** — read-only maintenance database (`mode=ro`)
 - **LangChain Text Splitters** — `RecursiveCharacterTextSplitter`
 - **ChromaDB** — persistent local vector database (cosine distance)
-- **Sentence Transformers** — local `all-MiniLM-L6-v2` embeddings (with optional OpenAI/Gemini support)
+- **Sentence Transformers** — local `all-MiniLM-L6-v2` embeddings (no API key required)
 - **FastAPI + HTML/CSS/JS** — lightweight web UIs for both tasks
-- **Provider-agnostic LLM integration (`httpx`)** — supports **Gemini**, **OpenAI**, **Groq**, or local **Ollama**
+- **Groq LLM API (`httpx`)** — OpenAI-compatible tool calling & grounded generation (`openai/gpt-oss-120b`)
 
 ## Repository Structure
 
@@ -92,11 +92,9 @@ opsflo-ai-developer-assignment/
    ```bash
    cp .env.example .env
    ```
-   Set **one** of:
-   - `GEMINI_API_KEY` (Google Gemini)
-   - `OPENAI_API_KEY` (OpenAI)
-   - `GROQ_API_KEY` (Groq)
-   - `LLM_PROVIDER=ollama` (local Ollama server)
+   Set your key inside `.env`:
+   - `GROQ_API_KEY=your_groq_api_key_here`
+   - `GROQ_MODEL=openai/gpt-oss-120b`
 
    Never commit `.env` files to GitHub.
 
