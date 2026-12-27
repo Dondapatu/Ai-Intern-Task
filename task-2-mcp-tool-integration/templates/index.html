@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpsFlo Task 2 — MCP Server &amp; Tool Studio</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <div class="eyebrow">OpsFlo AI Developer Assessment · Task 2</div>
+        <h1>MCP Server &amp; Tool Integration Studio</h1>
+      </div>
+      <div id="llm-badge" class="badge badge-neutral">Checking LLM status...</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Visual MCP Flow Summary -->
+    <section class="card flow-card">
+      <div class="flow-title">How Model Context Protocol (MCP) Flows Here</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>User Request</strong>
+            <small>Natural language or direct call</small>
+          </div>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>MCP Client + LLM</strong>
+            <small>Discovers schemas &amp; picks tool</small>
+          </div>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>stdio Transport</strong>
+            <small>JSON-RPC session to server.py</small>
+          </div>
+        </div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step">
+          <span class="step-num">4</span>
+          <div>
+            <strong>MCP Server Tools</strong>
+            <small>SQL (RO) · Files (Sandboxed) · Math</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- Left: Interactive Workspace -->
+      <section class="card workspace">
+        <div class="tabs">
+          <button class="tab active" data-tab="direct">Direct MCP Tool Test</button>
+          <button class="tab" data-tab="agent">LLM Agent Query</button>
+        </div>
+
+        <!-- Direct Tool Test Panel (works with or without API key) -->
+        <div id="panel-direct" class="tab-panel active">
+          <p class="helper">
+            Invokes <code>server.py</code> directly through the real MCP <code>stdio</code> client
+            (no LLM API key needed). Use the presets to test normal and security-blocked calls.
+          </p>
+
+          <div class="presets">
+            <button class="preset-btn" data-tool="sql_query" data-args='{"query":"SELECT complaint_id, equipment_id, issue_description, priority FROM maintenance_complaints WHERE priority = '\''High'\''"}'>High-Priority SQL</button>
+            <button class="preset-btn" data-tool="read_file" data-args='{"file_path":"maintenance.txt"}'>Read Manual</button>
+            <button class="preset-btn" data-tool="downtime_cost" data-args='{"hours":5,"cost_per_hour":2000,"currency":"INR"}'>Downtime Cost</button>
+            <button class="preset-btn" data-tool="calculator" data-args='{"expression":"(5 * 2000) + (3.5 * 1500)"}'>Calculator Expr</button>
+            <button class="preset-btn preset-danger" data-tool="sql_query" data-args='{"query":"DROP TABLE maintenance_complaints"}'>Test SQL Block</button>
+            <button class="preset-btn preset-danger" data-tool="read_file" data-args='{"file_path":"../../.env"}'>Test Path Block</button>
+          </div>
+
+          <form id="direct-form">
+            <label for="tool-select">MCP Tool</label>
+            <select id="tool-select" required></select>
+
+            <label for="tool-args">JSON Arguments</label>
+            <textarea id="tool-args" rows="4" spellcheck="false">{"query": "SELECT * FROM equipment"}</textarea>
+
+            <button type="submit" id="run-tool-btn" class="btn-primary">Call MCP Tool</button>
+          </form>
+
+          <div id="direct-output" class="output-box hidden"></div>
+        </div>
+
+        <!-- LLM Agent Panel -->
+        <div id="panel-agent" class="tab-panel">
+          <p class="helper" id="llm-helper-text">
+            Sends your prompt and discovered MCP tool schemas to the configured LLM, executes tool calls via MCP, and returns a grounded answer.
+          </p>
+
+          <div class="presets">
+            <button class="agent-preset" data-q="Show all open high priority maintenance complaints.">High priority complaints</button>
+            <button class="agent-preset" data-q="Read maintenance.txt and summarize the conveyor belt inspection procedure.">Conveyor inspection</button>
+            <button class="agent-preset" data-q="Calculate downtime cost for 5 hours at 2000 INR per hour.">Downtime cost (5h @ 2000)</button>
+            <button class="agent-preset" data-q="List the approved files we can read and show the database tables.">List files &amp; tables</button>
+          </div>
+
+          <form id="agent-form">
+            <label for="agent-query">Ask the Maintenance Agent</label>
+            <textarea id="agent-query" rows="3" placeholder="e.g. Calculate the downtime cost for 10 hours at 1500 INR per hour." required></textarea>
+            <button type="submit" id="run-agent-btn" class="btn-primary">Run Agent via MCP</button>
+          </form>
+
+          <div id="agent-output" class="output-box hidden"></div>
+        </div>
+      </section>
+
+      <!-- Right: Discovered Tools -->
+      <aside class="card tools-panel">
+        <div class="panel-header">
+          <h2>Discovered MCP Tools</h2>
+          <button id="refresh-tools-btn" class="btn-secondary">Refresh</button>
+        </div>
+        <p class="helper">Fetched live from <code>server.py</code> via <code>session.list_tools()</code>.</p>
+        <div id="tools-list" class="tools-list">
+          <div class="empty-state">Discovering tools...</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Execution Logs -->
+    <section class="card logs-card">
+      <div class="panel-header">
+        <h2>Recent MCP Execution Logs</h2>
+        <button id="refresh-logs-btn" class="btn-secondary">Refresh Logs</button>
+      </div>
+      <div id="logs-list" class="logs-list">
+        <div class="empty-state">No executions logged yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    OpsFlo AI Developer Intern Assessment · Task 2 (MCP Server + Tool Integration)
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
