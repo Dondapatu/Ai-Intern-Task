@@ -2,7 +2,7 @@
   "index_summary": {
     "indexed": true,
     "collection_name": "maintenance_documents",
-    "chunk_count": 22,
+    "chunk_count": 15,
     "sources": [
       "machine_safety.txt",
       "maintenance_manual.txt",
@@ -14,11 +14,11 @@
     "in_domain_questions": [
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.083574+00:00",
+        "timestamp": "2026-12-27T06:27:50.731945+00:00",
         "query": "How do I inspect a conveyor belt?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.6612,
+        "best_similarity": 0.7117,
         "has_relevant_context": true,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
@@ -28,48 +28,48 @@
             "chunk_id": "maintenance_manual.txt::chunk_002",
             "source": "maintenance_manual.txt",
             "doc_type": "Maintenance Manual",
-            "similarity_score": 0.6612,
-            "cosine_distance": 0.3388,
+            "similarity_score": 0.7117,
+            "cosine_distance": 0.2883,
             "above_threshold": true,
-            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease.\n4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
           },
           {
             "rank": 2,
-            "chunk_id": "maintenance_manual.txt::chunk_003",
-            "source": "maintenance_manual.txt",
-            "doc_type": "Maintenance Manual",
-            "similarity_score": 0.5959,
-            "cosine_distance": 0.4041,
-            "above_threshold": true,
-            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
-          },
-          {
-            "rank": 3,
             "chunk_id": "troubleshooting.txt::chunk_002",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
-            "similarity_score": 0.5675,
-            "cosine_distance": 0.4325,
+            "similarity_score": 0.5734,
+            "cosine_distance": 0.4266,
             "above_threshold": true,
-            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection."
+            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection.\n3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "troubleshooting.txt::chunk_001",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.5201,
+            "cosine_distance": 0.4799,
+            "above_threshold": true,
+            "text": "Document Title: Equipment Troubleshooting Guide\nDocument Type: Troubleshooting Reference\nScope: Conveyor Belts, Motors, Sensors, and Hydraulic Presses"
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "1. Shut down the conveyor and apply LOTO before any inspection (troubleshooting.txt).  \n2. Measure belt deflection under the standard operating load; it must be between\u202f10\u202fmm\u202fand\u202f15\u202fmm (maintenance_manual.txt; troubleshooting.txt).  \n3. Verify roller alignment across the drive, tail, and return sections with a straightedge (maintenance_manual.txt; troubleshooting.txt).  \n4. Rotate each roller by hand to detect rough bearings or worn races (troubleshooting.txt).  \n5. Torque any loose base bolts on the frame (troubleshooting.txt).  \n6. Lubricate moving bearings and drive chains every\u202f150\u202foperating hours using ISO\u202fVG\u202f220 approved industrial grease (maintenance_manual.txt).  \n7. Inspect belt splices and edges for fraying, cracking, or delamination; replace damaged sections before production resumes (maintenance_manual.txt).  \n8. Clear dust, packaging scraps, and debris from return idlers and protective guards (maintenance_manual.txt)."
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.134994+00:00",
+        "timestamp": "2026-12-27T06:27:52.583678+00:00",
         "query": "What should I do if the conveyor belt starts vibrating or grinding?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.8395,
+        "best_similarity": 0.8171,
         "has_relevant_context": true,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
@@ -79,65 +79,65 @@
             "chunk_id": "troubleshooting.txt::chunk_002",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
-            "similarity_score": 0.8395,
-            "cosine_distance": 0.1605,
+            "similarity_score": 0.8171,
+            "cosine_distance": 0.1829,
             "above_threshold": true,
-            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection."
+            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection.\n3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
           },
           {
             "rank": 2,
             "chunk_id": "maintenance_manual.txt::chunk_002",
             "source": "maintenance_manual.txt",
             "doc_type": "Maintenance Manual",
-            "similarity_score": 0.6027,
-            "cosine_distance": 0.3973,
+            "similarity_score": 0.6207,
+            "cosine_distance": 0.3793,
             "above_threshold": true,
-            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease.\n4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
           },
           {
             "rank": 3,
-            "chunk_id": "maintenance_manual.txt::chunk_003",
-            "source": "maintenance_manual.txt",
-            "doc_type": "Maintenance Manual",
-            "similarity_score": 0.4626,
-            "cosine_distance": 0.5374,
+            "chunk_id": "preventive_schedule.txt::chunk_002",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.412,
+            "cosine_distance": 0.588,
             "above_threshold": true,
-            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load.\n\nMonthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "- Shut down the conveyor and apply lock\u2011out/tag\u2011out before any inspection. (troubleshooting.txt)  \n- Measure belt deflection under load and adjust tension so the belt shows 10\u202fmm\u201315\u202fmm deflection. (troubleshooting.txt; maintenance_manual.txt)  \n- Inspect roller alignment with a straightedge and rotate each roller by hand to feel for rough or worn bearings. (troubleshooting.txt)  \n- Torque any loose base bolts to the correct value and clear trapped debris from the return idlers. (troubleshooting.txt)"
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.192941+00:00",
+        "timestamp": "2026-12-27T06:27:54.117660+00:00",
         "query": "What safety steps must I follow before repairing any equipment?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.5565,
+        "best_similarity": 0.4512,
         "has_relevant_context": true,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "maintenance_manual.txt::chunk_003",
+            "chunk_id": "maintenance_manual.txt::chunk_002",
             "source": "maintenance_manual.txt",
             "doc_type": "Maintenance Manual",
-            "similarity_score": 0.5565,
-            "cosine_distance": 0.4435,
+            "similarity_score": 0.4512,
+            "cosine_distance": 0.5488,
             "above_threshold": true,
-            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease.\n4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
           },
           {
             "rank": 2,
-            "chunk_id": "machine_safety.txt::chunk_005",
+            "chunk_id": "machine_safety.txt::chunk_004",
             "source": "machine_safety.txt",
             "doc_type": "Safety Instructions",
             "similarity_score": 0.443,
@@ -150,106 +150,106 @@
             "chunk_id": "machine_safety.txt::chunk_002",
             "source": "machine_safety.txt",
             "doc_type": "Safety Instructions",
-            "similarity_score": 0.4391,
-            "cosine_distance": 0.5609,
+            "similarity_score": 0.4336,
+            "cosine_distance": 0.5664,
             "above_threshold": true,
-            "text": "Section 1 \u2014 Mandatory Steps Before Any Repair\n1. Notify the shift supervisor and affected line operators before shutting down equipment.\n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.\n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).\n4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C)."
+            "text": "Section 1 \u2014 Mandatory Steps Before Any Repair\n1. Notify the shift supervisor and affected line operators before shutting down equipment.\n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.\n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).\n4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C).\n5. Verify zero-energy state by attempting a local start test before opening any guard or panel."
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "1. Notify the shift supervisor and affected line operators before shutting down equipment.  \n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.  \n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).  \n4. Release stored residual energy (bleed hydraulic pressure on HP\u20114, allow hot motor casings to cool below\u202f45\u202f\u00b0C).  \n5. Verify zero\u2011energy state by attempting a local start test before opening any guard or panel. (machine_safety.txt)"
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.249314+00:00",
+        "timestamp": "2026-12-27T06:27:55.553335+00:00",
         "query": "How frequently should conveyor bearings be lubricated and with what grease?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.5316,
+        "best_similarity": 0.5087,
         "has_relevant_context": true,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "preventive_schedule.txt::chunk_004",
+            "chunk_id": "preventive_schedule.txt::chunk_002",
             "source": "preventive_schedule.txt",
             "doc_type": "Preventive Schedule",
-            "similarity_score": 0.5316,
-            "cosine_distance": 0.4684,
+            "similarity_score": 0.5087,
+            "cosine_distance": 0.4913,
             "above_threshold": true,
-            "text": "Monthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load.\n\nMonthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
           },
           {
             "rank": 2,
             "chunk_id": "maintenance_manual.txt::chunk_002",
             "source": "maintenance_manual.txt",
             "doc_type": "Maintenance Manual",
-            "similarity_score": 0.5252,
-            "cosine_distance": 0.4748,
+            "similarity_score": 0.4844,
+            "cosine_distance": 0.5156,
             "above_threshold": true,
-            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease."
+            "text": "Section 1 \u2014 Conveyor Belt Maintenance (EQ-101)\n1. Inspect belt tension regularly. Belt deflection under standard operating load should stay between 10 mm and 15 mm.\n2. Check roller alignment across the drive, tail, and return sections. Misaligned rollers cause belt tracking drift and premature edge wear.\n3. Lubricate moving bearings and drive chains every 150 operating hours using ISO VG 220 approved industrial grease.\n4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
           },
           {
             "rank": 3,
-            "chunk_id": "troubleshooting.txt::chunk_003",
+            "chunk_id": "troubleshooting.txt::chunk_002",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
-            "similarity_score": 0.4406,
-            "cosine_distance": 0.5594,
+            "similarity_score": 0.3738,
+            "cosine_distance": 0.6262,
             "above_threshold": true,
-            "text": "3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
+            "text": "Issue 1 \u2014 Conveyor Belt Starts Vibrating or Grinding\nPossible Causes:\n- Incorrect belt tension (either overly tight or slipping).\n- Misaligned rollers or worn bearing races near roller 3.\n- Loose mounting bolts or trapped debris inside idler housings.\nRecommended Actions:\n1. Shut down and apply LOTO before inspecting the conveyor frame.\n2. Check belt tension and adjust to 10\u201315 mm deflection.\n3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "Conveyor bearings should be lubricated **every\u202f150\u202foperating hours** using **ISO\u202fVG\u202f220 approved industrial grease** (preventive_schedule.txt; maintenance_manual.txt)."
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.304595+00:00",
+        "timestamp": "2026-12-27T06:27:58.215560+00:00",
         "query": "Why is Induction Motor M2 overheating or producing a burning smell?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.6874,
+        "best_similarity": 0.7042,
         "has_relevant_context": true,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "troubleshooting.txt::chunk_004",
+            "chunk_id": "troubleshooting.txt::chunk_003",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
-            "similarity_score": 0.6874,
-            "cosine_distance": 0.3126,
+            "similarity_score": 0.7042,
+            "cosine_distance": 0.2958,
             "above_threshold": true,
-            "text": "Issue 2 \u2014 Motor Is Overheating or Producing a Burning Smell\nPossible Causes:\n- Blocked cooling vents or failed cooling fan.\n- Mechanical overload causing excessive current draw.\n- Bearing failure or winding insulation degradation.\nRecommended Actions:\n1. Stop the motor immediately and isolate power via LOTO.\n2. Clear dust and debris from cooling fins after the casing cools below 45 C.\n3. Check current draw across all three phases and test winding insulation resistance."
+            "text": "Issue 2 \u2014 Motor Is Overheating or Producing a Burning Smell\nPossible Causes:\n- Blocked cooling vents or failed cooling fan.\n- Mechanical overload causing excessive current draw.\n- Bearing failure or winding insulation degradation.\nRecommended Actions:\n1. Stop the motor immediately and isolate power via LOTO.\n2. Clear dust and debris from cooling fins after the casing cools below 45 C.\n3. Check current draw across all three phases and test winding insulation resistance.\n4. Escalate immediately if winding resistance is below 10 MOhm or a burning odor persists."
           },
           {
             "rank": 2,
-            "chunk_id": "maintenance_manual.txt::chunk_004",
+            "chunk_id": "maintenance_manual.txt::chunk_003",
             "source": "maintenance_manual.txt",
             "doc_type": "Maintenance Manual",
-            "similarity_score": 0.4551,
-            "cosine_distance": 0.5449,
+            "similarity_score": 0.4477,
+            "cosine_distance": 0.5523,
             "above_threshold": true,
-            "text": "Section 2 \u2014 Induction Motor Maintenance (EQ-102)\n1. Keep motor cooling fins and fan covers clean and unobstructed to prevent overheating.\n2. Monitor bearing housing surface temperature; normal operating temperature must remain below 75 C.\n3. Measure phase-to-phase current balance using a clamp meter during peak load; variance above 5% indicates an electrical imbalance."
+            "text": "Section 2 \u2014 Induction Motor Maintenance (EQ-102)\n1. Keep motor cooling fins and fan covers clean and unobstructed to prevent overheating.\n2. Monitor bearing housing surface temperature; normal operating temperature must remain below 75 C.\n3. Measure phase-to-phase current balance using a clamp meter during peak load; variance above 5% indicates an electrical imbalance.\n4. Tighten terminal box lugs and inspect insulation resistance quarterly with a 500V megohmmeter (minimum acceptable reading: 10 MOhm).\n5. Replace drive belts in matched sets if surface glazing or cracks exceed 2 mm depth."
           },
           {
             "rank": 3,
-            "chunk_id": "preventive_schedule.txt::chunk_005",
+            "chunk_id": "preventive_schedule.txt::chunk_003",
             "source": "preventive_schedule.txt",
             "doc_type": "Preventive Schedule",
             "similarity_score": 0.3868,
@@ -262,14 +262,14 @@
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "**Possible reasons for the overheating or burning odor on Induction Motor\u202fM2**\n\n- **Blocked cooling vents or a failed cooling fan** \u2013 prevents heat dissipation. (troubleshooting.txt)  \n- **Mechanical overload** \u2013 drives excessive current draw, heating the motor. (troubleshooting.txt)  \n- **Bearing failure** \u2013 generates excess heat; bearing housing temperature must stay below\u202f75\u202f\u00b0C. (maintenance_manual.txt)  \n- **Winding insulation degradation** \u2013 lowers insulation resistance; readings below\u202f10\u202fM\u03a9 indicate a problem. (troubleshooting.txt)  \n\nThese conditions match the symptoms of overheating and a burning smell."
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.360554+00:00",
+        "timestamp": "2026-12-27T06:27:59.546152+00:00",
         "query": "What could cause temperature sensor T5 to stop displaying readings?",
         "top_k": 3,
         "min_similarity": 0.35,
@@ -280,7 +280,7 @@
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "troubleshooting.txt::chunk_006",
+            "chunk_id": "troubleshooting.txt::chunk_004",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
             "similarity_score": 0.6193,
@@ -290,37 +290,37 @@
           },
           {
             "rank": 2,
-            "chunk_id": "preventive_schedule.txt::chunk_002",
-            "source": "preventive_schedule.txt",
-            "doc_type": "Preventive Schedule",
-            "similarity_score": 0.4013,
-            "cosine_distance": 0.5987,
-            "above_threshold": true,
-            "text": "Daily Checks (Every Shift Start):\n- Test all Emergency Stop buttons and confirm green status lamps illuminate.\n- Verify Induction Motor M2 (EQ-102) surface temperature remains below 75 C.\n- Confirm Temperature Sensor T5 (EQ-103) and Pressure Sensor P9 (EQ-106) display live values matching analog gauges within 2%.\n- Walk Line 1 packaging conveyor (EQ-101) to listen for unusual grinding noise or visible vibration."
-          },
-          {
-            "rank": 3,
-            "chunk_id": "troubleshooting.txt::chunk_007",
+            "chunk_id": "troubleshooting.txt::chunk_005",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
             "similarity_score": 0.2732,
             "cosine_distance": 0.7268,
             "above_threshold": false,
             "text": "Issue 4 \u2014 Hydraulic Oil Seepage (EQ-104)\nPossible Causes:\n- Worn secondary piston seal or loosened compression fitting.\nRecommended Actions:\n1. Depressurize the hydraulic system before loosening any fitting.\n2. Wipe the seal housing clean, torque fittings to specification, and replace worn O-rings."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "troubleshooting.txt::chunk_003",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.2556,
+            "cosine_distance": 0.7444,
+            "above_threshold": false,
+            "text": "Issue 2 \u2014 Motor Is Overheating or Producing a Burning Smell\nPossible Causes:\n- Blocked cooling vents or failed cooling fan.\n- Mechanical overload causing excessive current draw.\n- Bearing failure or winding insulation degradation.\nRecommended Actions:\n1. Stop the motor immediately and isolate power via LOTO.\n2. Clear dust and debris from cooling fins after the casing cools below 45 C.\n3. Check current draw across all three phases and test winding insulation resistance.\n4. Escalate immediately if winding resistance is below 10 MOhm or a burning odor persists."
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "- Loose terminal wiring or corroded connector at the PLC input card. (troubleshooting.txt)  \n- Broken RTD/thermocouple probe lead. (troubleshooting.txt)  \n- Loss of the 24\u202fV\u202fDC loop power supply. (troubleshooting.txt)"
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.414040+00:00",
+        "timestamp": "2026-12-27T06:28:01.492441+00:00",
         "query": "How should hydraulic oil seepage on HP-4 be handled?",
         "top_k": 3,
         "min_similarity": 0.35,
@@ -331,7 +331,7 @@
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "troubleshooting.txt::chunk_007",
+            "chunk_id": "troubleshooting.txt::chunk_005",
             "source": "troubleshooting.txt",
             "doc_type": "Troubleshooting Reference",
             "similarity_score": 0.5868,
@@ -341,90 +341,90 @@
           },
           {
             "rank": 2,
-            "chunk_id": "preventive_schedule.txt::chunk_003",
+            "chunk_id": "preventive_schedule.txt::chunk_002",
             "source": "preventive_schedule.txt",
             "doc_type": "Preventive Schedule",
-            "similarity_score": 0.4809,
-            "cosine_distance": 0.5191,
+            "similarity_score": 0.5014,
+            "cosine_distance": 0.4986,
             "above_threshold": true,
-            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load."
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load.\n\nMonthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
           },
           {
             "rank": 3,
             "chunk_id": "machine_safety.txt::chunk_002",
             "source": "machine_safety.txt",
             "doc_type": "Safety Instructions",
-            "similarity_score": 0.435,
-            "cosine_distance": 0.565,
+            "similarity_score": 0.4118,
+            "cosine_distance": 0.5882,
             "above_threshold": true,
-            "text": "Section 1 \u2014 Mandatory Steps Before Any Repair\n1. Notify the shift supervisor and affected line operators before shutting down equipment.\n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.\n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).\n4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C)."
+            "text": "Section 1 \u2014 Mandatory Steps Before Any Repair\n1. Notify the shift supervisor and affected line operators before shutting down equipment.\n2. Stop the machine using normal operating controls, then isolate the main electrical disconnect switch.\n3. Apply a personal safety padlock and signed Lockout/Tagout (LOTO) tag to every energy isolation point (electrical, hydraulic, pneumatic).\n4. Release stored residual energy (bleed hydraulic pressure on HP-4, allow hot motor casings to cool below 45 C).\n5. Verify zero-energy state by attempting a local start test before opening any guard or panel."
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "1. Notify the shift supervisor and affected line operators before shutting down the equipment (machine_safety.txt).  \n2. Stop the machine with normal controls and isolate the main electrical disconnect switch (machine_safety.txt).  \n3. Apply a personal safety padlock and signed LOTO tag to every energy\u2011isolation point (electrical, hydraulic, pneumatic) (machine_safety.txt).  \n4. Release stored hydraulic energy by bleeding the pressure on HP\u20114 (machine_safety.txt).  \n5. Verify a zero\u2011energy state by attempting a local start test before opening any guard or panel (machine_safety.txt).  \n6. Depressurize the hydraulic system before loosening any fitting (troubleshooting.txt).  \n7. Wipe the seal housing clean (troubleshooting.txt).  \n8. Torque the fittings to specification (troubleshooting.txt).  \n9. Replace any worn O\u2011rings or secondary piston seals (troubleshooting.txt).  \n\n(Also inspect HP\u20114 hoses, manifolds, and secondary seals for oil seepage during the weekly checks \u2013 preventive_schedule.txt)."
         }
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.479090+00:00",
+        "timestamp": "2026-12-27T06:28:03.027295+00:00",
         "query": "What checks are performed during the quarterly preventive maintenance?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.5233,
+        "best_similarity": 0.5644,
         "has_relevant_context": true,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "preventive_schedule.txt::chunk_003",
-            "source": "preventive_schedule.txt",
-            "doc_type": "Preventive Schedule",
-            "similarity_score": 0.5233,
-            "cosine_distance": 0.4767,
-            "above_threshold": true,
-            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load."
-          },
-          {
-            "rank": 2,
-            "chunk_id": "preventive_schedule.txt::chunk_004",
-            "source": "preventive_schedule.txt",
-            "doc_type": "Preventive Schedule",
-            "similarity_score": 0.4703,
-            "cosine_distance": 0.5297,
-            "above_threshold": true,
-            "text": "Monthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
-          },
-          {
-            "rank": 3,
             "chunk_id": "preventive_schedule.txt::chunk_001",
             "source": "preventive_schedule.txt",
             "doc_type": "Preventive Schedule",
-            "similarity_score": 0.4531,
-            "cosine_distance": 0.5469,
+            "similarity_score": 0.5644,
+            "cosine_distance": 0.4356,
             "above_threshold": true,
-            "text": "Document Title: Preventive Maintenance Schedule\nDocument Type: Preventive Schedule\nApplies To: OpsFlo Demo Plant Lines 1\u20133"
+            "text": "Document Title: Preventive Maintenance Schedule\nDocument Type: Preventive Schedule\nApplies To: OpsFlo Demo Plant Lines 1\u20133\n\nDaily Checks (Every Shift Start):\n- Test all Emergency Stop buttons and confirm green status lamps illuminate.\n- Verify Induction Motor M2 (EQ-102) surface temperature remains below 75 C.\n- Confirm Temperature Sensor T5 (EQ-103) and Pressure Sensor P9 (EQ-106) display live values matching analog gauges within 2%.\n- Walk Line 1 packaging conveyor (EQ-101) to listen for unusual grinding noise or visible vibration."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "preventive_schedule.txt::chunk_002",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.4942,
+            "cosine_distance": 0.5058,
+            "above_threshold": true,
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load.\n\nMonthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "preventive_schedule.txt::chunk_003",
+            "source": "preventive_schedule.txt",
+            "doc_type": "Preventive Schedule",
+            "similarity_score": 0.3848,
+            "cosine_distance": 0.6152,
+            "above_threshold": true,
+            "text": "Quarterly Checks (Every 90 Days):\n- Perform 500V megohmmeter insulation resistance testing on Induction Motor M2 (EQ-102) and CNC Spindle Drive S1 (EQ-105).\n- Conduct thermographic imaging on electrical distribution panels to identify hot lugs."
           }
         ],
         "generation": {
           "ok": true,
           "grounded": true,
           "refused": false,
-          "provider": "retrieval-only",
-          "model": null,
-          "answer": "LLM API key not configured \u2014 showing retrieved source chunks below. Configure GEMINI_API_KEY, OPENAI_API_KEY, GROQ_API_KEY, or Ollama in .env to synthesize natural-language answers."
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "answer": "- 500\u202fV megohmmeter insulation\u2011resistance testing on Induction Motor\u202fM2 (EQ\u2011102) and CNC Spindle Drive\u202fS1 (EQ\u2011105) (preventive_schedule.txt)  \n- Thermographic imaging of electrical distribution panels to locate hot lugs (preventive_schedule.txt)"
         }
       }
     ],
     "out_of_domain_questions": [
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.532745+00:00",
+        "timestamp": "2026-12-27T06:28:03.094384+00:00",
         "query": "Who invented the telephone?",
         "top_k": 3,
         "min_similarity": 0.35,
@@ -445,7 +445,7 @@
           },
           {
             "rank": 2,
-            "chunk_id": "machine_safety.txt::chunk_004",
+            "chunk_id": "machine_safety.txt::chunk_003",
             "source": "machine_safety.txt",
             "doc_type": "Safety Instructions",
             "similarity_score": 0.0896,
@@ -455,13 +455,13 @@
           },
           {
             "rank": 3,
-            "chunk_id": "maintenance_manual.txt::chunk_003",
-            "source": "maintenance_manual.txt",
-            "doc_type": "Maintenance Manual",
-            "similarity_score": 0.0875,
-            "cosine_distance": 0.9125,
+            "chunk_id": "machine_safety.txt::chunk_004",
+            "source": "machine_safety.txt",
+            "doc_type": "Safety Instructions",
+            "similarity_score": 0.0497,
+            "cosine_distance": 0.9503,
             "above_threshold": false,
-            "text": "4. Inspect belt splices and edges for fraying, cracking, or delamination. Replace damaged sections before production shifts resume.\n5. Clear dust, packaging scraps, and debris from return idlers and protective guards."
+            "text": "Section 3 \u2014 Emergency Escalation\n- Burning smell, smoke, or arcing: hit the nearest E-stop button immediately and alert the Electrical Maintenance Lead (Ext. 402).\n- Fluid leaks under high pressure: never inspect with bare hands; place a barrier and notify the Safety Officer (Ext. 911).\n- Never bypass safety interlocks, emergency stop circuits, or light curtains during testing."
           }
         ],
         "generation": {
@@ -475,44 +475,44 @@
       },
       {
         "ok": true,
-        "timestamp": "2026-12-27T04:53:28.597329+00:00",
+        "timestamp": "2026-12-27T06:28:03.187995+00:00",
         "query": "What is the recommended procedure for calibrating a laser CNC interferometer not listed in our plant?",
         "top_k": 3,
         "min_similarity": 0.35,
-        "best_similarity": 0.2972,
+        "best_similarity": 0.2631,
         "has_relevant_context": false,
         "embedding_provider": "local",
         "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
         "retrieved_chunks": [
           {
             "rank": 1,
-            "chunk_id": "preventive_schedule.txt::chunk_004",
-            "source": "preventive_schedule.txt",
-            "doc_type": "Preventive Schedule",
-            "similarity_score": 0.2972,
-            "cosine_distance": 0.7028,
-            "above_threshold": false,
-            "text": "Monthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
-          },
-          {
-            "rank": 2,
-            "chunk_id": "troubleshooting.txt::chunk_003",
-            "source": "troubleshooting.txt",
-            "doc_type": "Troubleshooting Reference",
-            "similarity_score": 0.2765,
-            "cosine_distance": 0.7235,
-            "above_threshold": false,
-            "text": "3. Inspect roller alignment with a straightedge and rotate each roller by hand to detect rough bearings.\n4. Torque loose base bolts and clear trapped debris from return idlers."
-          },
-          {
-            "rank": 3,
             "chunk_id": "preventive_schedule.txt::chunk_002",
             "source": "preventive_schedule.txt",
             "doc_type": "Preventive Schedule",
-            "similarity_score": 0.272,
-            "cosine_distance": 0.728,
+            "similarity_score": 0.2631,
+            "cosine_distance": 0.7369,
             "above_threshold": false,
-            "text": "Daily Checks (Every Shift Start):\n- Test all Emergency Stop buttons and confirm green status lamps illuminate.\n- Verify Induction Motor M2 (EQ-102) surface temperature remains below 75 C.\n- Confirm Temperature Sensor T5 (EQ-103) and Pressure Sensor P9 (EQ-106) display live values matching analog gauges within 2%.\n- Walk Line 1 packaging conveyor (EQ-101) to listen for unusual grinding noise or visible vibration."
+            "text": "Weekly Checks (Every Friday):\n- Clean dust buildup from motor cooling fins and electrical cabinet intake filters.\n- Inspect hydraulic press HP-4 (EQ-104) hoses, manifolds, and secondary seals for oil seepage.\n- Check conveyor belt tracking and measure deflection under load.\n\nMonthly Checks (First Monday):\n- Verify tightening torque on conveyor mounting bolts and motor base plates.\n- Review open high-priority maintenance complaints and downtime cost logs.\n- Calibrate Pressure Gauge Sensor P9 (EQ-106) against a certified reference gauge.\n\nEvery 150 Operating Hours:\n- Lubricate conveyor bearings and drive chains using approved ISO VG 220 industrial grease."
+          },
+          {
+            "rank": 2,
+            "chunk_id": "troubleshooting.txt::chunk_004",
+            "source": "troubleshooting.txt",
+            "doc_type": "Troubleshooting Reference",
+            "similarity_score": 0.2507,
+            "cosine_distance": 0.7493,
+            "above_threshold": false,
+            "text": "Issue 3 \u2014 Temperature Sensor Not Displaying Readings (EQ-103)\nPossible Causes:\n- Loose terminal wiring or corroded connector at the PLC input card.\n- Broken RTD/thermocouple probe lead.\n- Loss of 24V DC loop power supply.\nRecommended Actions:\n1. Confirm 24V DC supply voltage at the sensor transmitter.\n2. Inspect wiring continuity from the boiler room junction box to the PLC panel.\n3. Test sensor resistance against the calibration chart; replace the probe if open-circuited."
+          },
+          {
+            "rank": 3,
+            "chunk_id": "maintenance_manual.txt::chunk_003",
+            "source": "maintenance_manual.txt",
+            "doc_type": "Maintenance Manual",
+            "similarity_score": 0.2403,
+            "cosine_distance": 0.7597,
+            "above_threshold": false,
+            "text": "Section 2 \u2014 Induction Motor Maintenance (EQ-102)\n1. Keep motor cooling fins and fan covers clean and unobstructed to prevent overheating.\n2. Monitor bearing housing surface temperature; normal operating temperature must remain below 75 C.\n3. Measure phase-to-phase current balance using a clamp meter during peak load; variance above 5% indicates an electrical imbalance.\n4. Tighten terminal box lugs and inspect insulation resistance quarterly with a 500V megohmmeter (minimum acceptable reading: 10 MOhm).\n5. Replace drive belts in matched sets if surface glazing or cracks exceed 2 mm depth."
           }
         ],
         "generation": {
