@@ -63,4 +63,43 @@ Open `http://localhost:8002` to inspect discovered MCP tool schemas, run preset 
 ## Testing & Samples
 - Unit tests: `pytest -v`
 - Sample inputs: `sample_inputs/test_queries.json`
-- Captured MCP execution outputs: `sample_outputs/mcp_sample_outputs.json`
+- Direct MCP tool outputs, normal and blocked: `sample_outputs/mcp_sample_outputs.json` (regenerate with `python run_samples.py`)
+- Live Groq agent runs: `sample_outputs/mcp_agent_sample_outputs.json` (3 natural-language questions with the tools the LLM chose, each tool result, and the final answer)
+
+### Example tool inputs and outputs
+
+Shortened from `mcp_sample_outputs.json`:
+
+| Tool | Input | Output |
+| --- | --- | --- |
+| `sql_query` | `SELECT complaint_id, equipment_id, issue_description, priority, status FROM maintenance_complaints WHERE priority = 'High'` | `ok: true`, 3 rows (complaints 1, 3, and 5) |
+| `read_file` | `maintenance.txt` | `ok: true`, 892 bytes of manual text |
+| `downtime_cost` | `hours: 5, cost_per_hour: 2000, currency: INR` | `total_cost: 10000.0` |
+| `calculator` | `(5 * 2000) + (3.5 * 1500) + (2 * 1200)` | `result: 17650` |
+| `sql_query` | `DROP TABLE maintenance_complaints` | `Blocked: only read-only SELECT queries are allowed.` |
+| `read_file` | `../../.env` | `Blocked: path traversal detected for '../../.env'. Access is limited to sample_files/.` |
+| `downtime_cost` | `hours: -3, cost_per_hour: 1500` | `hours cannot be negative.` |
+| `calculator` | `__import__('os').listdir('.')` | `Unsupported expression element: Call` |
+
+### Example agent run
+
+From `mcp_agent_sample_outputs.json`:
+
+- **Question:** Read maintenance.txt and summarize the conveyor belt inspection procedure.
+- **Tools the LLM chose:** `list_files`, then `read_file("maintenance.txt")`
+- **Answer:** a 7-step summary starting with power-down and LOTO, including the 10–15 mm belt deflection range and the 150-hour lubrication interval
+
+## Limitations
+- The SQL guard checks table names with a regular expression that reads the name after `FROM` or `JOIN`. A comma join can therefore reach SQLite's internal `sqlite_master` table, which exposes schema details. The database is opened read-only and contains only the three allowlisted tables.
+- Queries that use a `WITH` clause are blocked when they select from the named subquery, because that name is not on the table allowlist.
+- Every request starts a new `server.py` subprocess, which adds latency.
+- The agent stops after 5 tool-calling rounds and does not retry when Groq returns an error such as a rate limit.
+- The web UI has no login, so it is suitable for local use only.
+
+## Future Improvements
+- Replace the regular-expression table check with a SQL parser or SQLite's authorizer callback.
+- Reuse one MCP session across web requests.
+- Retry Groq calls with backoff on rate limits.
+- Move to Streamable HTTP with authentication for remote use.
+
+See [production_improvements.md](../documentation/production_improvements.md) for the full list.

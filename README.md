@@ -36,7 +36,8 @@ opsflo-ai-developer-assignment/
 │   ├── sample_files/          # Approved maintenance documents
 │   ├── templates/ & static/   # HTML/CSS/JS studio UI
 │   ├── sample_inputs/         # Normal & security edge-case payloads
-│   ├── sample_outputs/        # Captured MCP execution outputs
+│   ├── sample_outputs/        # Direct MCP tool outputs + live Groq agent runs
+│   ├── logs/                  # mcp_execution_logs.json
 │   ├── tests/                 # Pytest unit tests for tools & guards
 │   ├── requirements.txt
 │   └── README.md
@@ -45,8 +46,8 @@ opsflo-ai-developer-assignment/
 │   ├── main.py                # CLI runner (ingest, ask, retrieve-only, interactive)
 │   ├── app.py                 # FastAPI backend for Task 4 UI
 │   ├── document_loader.py     # Loads .txt/.md docs with metadata
-│   ├── chunking.py            # RecursiveCharacterTextSplitter (500 / 50)
-│   ├── embeddings.py          # Local / OpenAI / Gemini embedding providers
+│   ├── chunking.py            # RecursiveCharacterTextSplitter (700 / 50)
+│   ├── embeddings.py          # Local sentence-transformers embeddings (all-MiniLM-L6-v2)
 │   ├── vector_store.py        # Persistent ChromaDB collection manager
 │   ├── retriever.py           # Top-K similarity search + relevance threshold
 │   ├── llm_handler.py         # Strict grounding prompt + refusal logic
@@ -119,6 +120,53 @@ python main.py --ask "What should I do if the conveyor belt starts vibrating?"
 uvicorn app:app --reload --port 8004
 # Open http://localhost:8004
 ```
+
+## Testing
+
+Run each suite from its own task folder (no API key needed):
+
+```bash
+cd task-2-mcp-tool-integration
+pytest -v        # 14 tests: SQL, file, and calculator tools and their guards
+
+cd ../task-4-rag-assistant
+pytest -v        # 4 tests: document loading, chunking, and refusal logic
+```
+
+To regenerate the saved sample outputs, run `python run_samples.py` in either task folder. Task 2's script calls the MCP tools directly and needs no key. Task 4's script needs `GROQ_API_KEY` for written answers.
+
+## Sample Inputs & Outputs
+
+These examples are taken from the saved output files.
+
+**Task 2 — natural-language question answered through MCP tools** (`sample_outputs/mcp_agent_sample_outputs.json`)
+
+| | |
+| --- | --- |
+| Input | *Show all open high priority maintenance complaints and calculate the downtime cost for 5 hours at 2000 INR per hour.* |
+| Tools the LLM chose | `sql_query`, then `downtime_cost` |
+| Output | Complaints 1 (EQ-102, motor overheating) and 3 (EQ-103, sensor T5 not displaying); total downtime cost ₹10,000 |
+
+**Task 2 — blocked unsafe input** (`sample_outputs/mcp_sample_outputs.json`)
+
+| | |
+| --- | --- |
+| Input | `sql_query("DROP TABLE maintenance_complaints")` |
+| Output | `Blocked: only read-only SELECT queries are allowed.` |
+
+**Task 4 — question the documents can answer** (`sample_outputs/rag_sample_outputs.json`)
+
+| | |
+| --- | --- |
+| Input | *What checks are performed during the quarterly preventive maintenance?* |
+| Output | 500 V megohmmeter insulation-resistance testing on Induction Motor M2 (EQ-102) and CNC Spindle Drive S1 (EQ-105); thermographic imaging of electrical distribution panels to locate hot lugs (preventive_schedule.txt) |
+
+**Task 4 — question outside the documents**
+
+| | |
+| --- | --- |
+| Input | *Who invented the telephone?* |
+| Output | `Sufficient information is not available in the maintenance knowledge base to answer this question.` |
 
 ## Documentation
 - [Assumptions](documentation/assumptions.md)
