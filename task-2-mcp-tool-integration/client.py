@@ -50,7 +50,7 @@ SYSTEM_PROMPT = """You are an industrial maintenance AI assistant connected to a
 Use the provided MCP tools whenever you need database records, file contents, or calculations.
 
 Important rules:
-1. For database questions, inspect the schema if needed, then write read-only SELECT queries using `sql_query`.
+1. For database questions, write read-only SELECT queries using `sql_query`. SQLite text comparisons are case-sensitive, so use `LOWER(column) = 'value'` (or `COLLATE NOCASE`) and exact Title Case values (e.g. `priority = 'High'`, `status = 'Open'`).
 2. For maintenance manual or checklist questions, call `list_files` / `read_file`.
 3. For downtime or arithmetic calculations, always call `downtime_cost` or `calculator` instead of computing mentally.
 4. Ground your final answer strictly in the tool outputs. Never invent records or numbers.

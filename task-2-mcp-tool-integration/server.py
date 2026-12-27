@@ -40,9 +40,12 @@ def sql_query(query: str) -> str:
 
     Available tables:
     - equipment (equipment_id, name, category, location, status, last_serviced)
+      Values: category in ('Electrical', 'Mechanical', 'Sensor'); status in ('Operational', 'Warning', 'Faulty', 'Maintenance')
     - maintenance_complaints (complaint_id, equipment_id, issue_description, issue_category, priority, status, reported_date, reported_by)
+      Values: issue_category in ('Electrical', 'Mechanical', 'Sensor'); priority in ('Low', 'Medium', 'High'); status in ('Open', 'In Progress', 'Resolved')
     - downtime_logs (log_id, equipment_id, downtime_hours, cost_per_hour, reason, log_date)
 
+    SQLite string comparisons are case-sensitive: prefer LOWER(col) = 'value' or COLLATE NOCASE when filtering text.
     Only single SELECT queries are permitted. Write/DDL operations are blocked.
     """
     result = run_sql_query(query=query)
