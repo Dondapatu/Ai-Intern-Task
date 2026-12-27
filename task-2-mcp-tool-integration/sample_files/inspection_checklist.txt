@@ -1,0 +1,10 @@
+Document: Daily Equipment Inspection Checklist
+Applicable Units: EQ-101 through EQ-106
+
+Shift Start Checks:
+[ ] Confirm emergency stop buttons reset properly and indicator lamps glow green.
+[ ] Verify Induction Motor M2 (EQ-102) surface temperature is below 75 C.
+[ ] Check Temperature Sensor T5 (EQ-103) displays a live reading on the PLC panel.
+[ ] Inspect Hydraulic Press HP-4 (EQ-104) seals and hoses for oil seepage.
+[ ] Record Pressure Gauge Sensor P9 (EQ-106) baseline reading against analog gauge.
+[ ] Log any abnormal vibration, noise, or burning smell immediately in the complaint database.

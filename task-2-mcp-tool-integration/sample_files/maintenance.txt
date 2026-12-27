@@ -1,0 +1,17 @@
+Machine: Industrial Conveyor Belt A (EQ-101)
+Department: Line 1 - Packaging
+Document Type: Standard Maintenance Manual
+
+Recommended Inspection Procedure:
+1. Shut down power and follow Lockout/Tagout (LOTO) procedure before touching moving parts.
+2. Inspect conveyor belt tension regularly — deflection should remain between 10 mm and 15 mm under standard load.
+3. Check for unusual vibration or grinding noises near drive rollers and bearings.
+4. Inspect roller alignment across all sections to prevent belt tracking drift.
+5. Lubricate moving bearings and drive chains every 150 operating hours using approved industrial grease.
+6. Examine belt edges for fraying, cracks, or uneven wear.
+7. Clear debris from return idlers and guard housings before restarting.
+
+Emergency Contacts:
+- Electrical Maintenance Lead: Ext. 402
+- Mechanical Floor Supervisor: Ext. 418
+- Safety Officer: Ext. 911
