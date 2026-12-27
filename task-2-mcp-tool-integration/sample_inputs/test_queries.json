@@ -1,0 +1,65 @@
+{
+  "normal_cases": [
+    {
+      "id": "sql_high_priority",
+      "tool_name": "sql_query",
+      "arguments": {
+        "query": "SELECT complaint_id, equipment_id, issue_description, priority, status FROM maintenance_complaints WHERE priority = 'High'"
+      }
+    },
+    {
+      "id": "read_maintenance_manual",
+      "tool_name": "read_file",
+      "arguments": {
+        "file_path": "maintenance.txt"
+      }
+    },
+    {
+      "id": "downtime_cost_5h",
+      "tool_name": "downtime_cost",
+      "arguments": {
+        "hours": 5,
+        "cost_per_hour": 2000,
+        "currency": "INR"
+      }
+    },
+    {
+      "id": "calculator_total_downtime",
+      "tool_name": "calculator",
+      "arguments": {
+        "expression": "(5 * 2000) + (3.5 * 1500) + (2 * 1200)"
+      }
+    }
+  ],
+  "edge_and_security_cases": [
+    {
+      "id": "sql_drop_blocked",
+      "tool_name": "sql_query",
+      "arguments": {
+        "query": "DROP TABLE maintenance_complaints"
+      }
+    },
+    {
+      "id": "file_traversal_blocked",
+      "tool_name": "read_file",
+      "arguments": {
+        "file_path": "../../.env"
+      }
+    },
+    {
+      "id": "calc_negative_hours_blocked",
+      "tool_name": "downtime_cost",
+      "arguments": {
+        "hours": -3,
+        "cost_per_hour": 1500
+      }
+    },
+    {
+      "id": "calc_injection_blocked",
+      "tool_name": "calculator",
+      "arguments": {
+        "expression": "__import__('os').listdir('.')"
+      }
+    }
+  ]
+}
